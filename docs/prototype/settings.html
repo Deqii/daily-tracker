@@ -211,10 +211,10 @@ $('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-checked',
 function blip(){if(!soundOn)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(660,a.currentTime);o.frequency.exponentialRampToValueAtTime(990,a.currentTime+.12);g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.26)}catch{}}
 
 /* ===== Rank reference (nilai dari PRD) ===== */
-const RANKS=[['E','1–5',1,'15','×0.5',5,'--rk-e'],['D','6–10',1,'25','×0.7',8,'--rk-d'],['C','11–20',2,'40','×0.85',13,'--rk-c'],['B','21–35',2,'60','×1.0',20,'--rk-b'],['A','36–50',3,'90','×1.15',30,'--rk-a'],['S','51+',3,'No cap','×1.3',45,'--rk-s']];
+const RANKS=[['E','1–5',1,'15','×0.5','--rk-e'],['D','6–10',1,'25','×0.7','--rk-d'],['C','11–20',2,'40','×0.85','--rk-c'],['B','21–35',2,'60','×1.0','--rk-b'],['A','36–50',3,'90','×1.15','--rk-a'],['S','51+',3,'No cap','×1.3','--rk-s']];
 const CUR='E',NXT='D';
-$('ranks').innerHTML=RANKS.map((r,i)=>`<article class="rk ${r[0]===CUR?'cur':''} ${r[0]===NXT?'nxt':''}" style="--c:var(${r[6]});--i:${i+5}">${r[0]===CUR?'<span class="tag">Current</span>':r[0]===NXT?'<span class="tag">Next</span>':''}<div class="L">${r[0]}</div><div class="rg">Level ${r[1]}</div>
- <dl><dt>Freezes per week</dt><dd>${r[2]}</dd><dt>Max points per task</dt><dd>${r[3]}</dd><dt>Point multiplier</dt><dd>${r[4]}</dd><dt>Penalty per missed stat</dt><dd>−${r[5]}</dd></dl></article>`).join('');
+$('ranks').innerHTML=RANKS.map((r,i)=>`<article class="rk ${r[0]===CUR?'cur':''} ${r[0]===NXT?'nxt':''}" style="--c:var(${r[5]});--i:${i+5}">${r[0]===CUR?'<span class="tag">Current</span>':r[0]===NXT?'<span class="tag">Next</span>':''}<div class="L">${r[0]}</div><div class="rg">Level ${r[1]}</div>
+ <dl><dt>Freezes per week</dt><dd>${r[2]}</dd><dt>Max points per task</dt><dd>${r[3]}</dd><dt>Point multiplier</dt><dd>${r[4]}</dd></dl></article>`).join('');
 /* gate: statXP demo konsisten dengan today.html, rumus PRD: 2 × terlemah × jumlah ≥ total */
 const SX=[['Str',16,'--stat-str'],['Vit',12,'--stat-vit'],['Int',20,'--stat-int'],['Disc',10,'--stat-disc'],['Soc',7,'--stat-soc']];
 const sum=SX.reduce((a,s)=>a+s[1],0),thr=Math.ceil(sum/(2*SX.length)),weak=SX.reduce((a,s)=>s[1]<a[1]?s:a),MAXV=20,pass=2*weak[1]*SX.length>=sum;
