@@ -488,6 +488,29 @@ describe('runRollover penaltyNotice', () => {
     ).toEqual(requiredAll());
   });
 
+  it('migrates the open day before closing it on rollover', () => {
+    const state = makeState({
+      completions: completedAll('2026-10-10'),
+      dailyQuestLog: [
+        openDay('2026-10-10', {
+          requiredCompletions: requiredAll(2),
+          actualCompletions: requiredAll(1),
+        }),
+      ],
+      userState: { penaltyStats: ['STR'] },
+    });
+    const { state: next, penaltyNotice } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
+    expect(next.userState.penaltyStats).toEqual([]);
+    expect(
+      next.dailyQuestLog.find((day) => day.date === '2026-10-10')?.requiredCompletions
+    ).toEqual(requiredAll(1));
+    expect(
+      next.dailyQuestLog.find((day) => day.date === '2026-10-11')?.requiredCompletions
+    ).toEqual(requiredAll(1));
+  });
+
   it('records the actual deduction after each pool floor', () => {
     const state = makeState({
       userState: { lifetimeXP: 3, wallet: 10 },
@@ -522,6 +545,15 @@ describe('runRollover penaltyNotice', () => {
       ],
     });
     expect(penaltyNotice?.balancesAfter).toEqual({ xp: 0, wallet: 0 });
+  });
+
+  it('returns no notice when every pool is already at zero', () => {
+    const state = makeState({
+      userState: { lifetimeXP: 0, wallet: 0, statXP: zeroCounts() },
+    });
+    const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
   });
 
   it('summarizes four closed days in one notice', () => {

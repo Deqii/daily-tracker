@@ -3,6 +3,7 @@ import {
   completeTask as engineCompleteTask,
   type CompleteTaskResult,
 } from '../engine/complete-task';
+import { migratePenaltyState } from '../engine/migrate';
 import { purchaseReward as enginePurchaseReward, type PurchaseResult } from '../engine/purchase';
 import type { AppState } from '../engine/state';
 import { syncOpenDay } from '../engine/sync-open-day';
@@ -335,11 +336,12 @@ export function createAppStore(deps: AppDeps = {}): AppStore {
       }
     },
     importState(state) {
+      const migrated = migratePenaltyState(state);
       pendingPenaltyNotice = null;
       penaltyNotice.set(null);
       clearPenaltyNotice();
-      commit(state);
-      persist(state);
+      commit(migrated);
+      persist(migrated);
     },
     markMilestoneSeen(eventId) {
       const target = current.milestoneEvents.find((event) => event.id === eventId);

@@ -534,6 +534,80 @@ describe('createAppStore', () => {
     store.teardown();
   });
 
+  it('migrates a legacy 2x imported file before persisting it', () => {
+    vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
+    const fake = stubStorage();
+    seed(fake);
+    const store = createAppStore({ root: null, newId: idFactory() });
+    const legacyDay: DailyQuestDay = {
+      date: TODAY,
+      selectedTaskIdPerStat: { SOC: 'task0001' },
+      requiredCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 2 },
+      actualCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 1 },
+      netPointsChange: 5,
+      freezeUsed: false,
+      closed: false,
+      lifetimeXPEnd: null,
+      levelEnd: null,
+      rankEnd: null,
+    };
+
+    store.importState({
+      tasks: [anchorTask()],
+      completions: [],
+      dailyQuestLog: [legacyDay],
+      rewards: [],
+      rewardPurchases: [],
+      userState: { ...createDefaultUserState(TODAY), penaltyStats: ['SOC'] },
+      milestoneEvents: [],
+    });
+
+    const state = read<AppState>(store);
+
+    expect(state.dailyQuestLog[0]?.requiredCompletions.SOC).toBe(1);
+    expect(state.dailyQuestLog[0]?.actualCompletions.SOC).toBe(1);
+    expect(state.userState.penaltyStats).toEqual([]);
+    const persisted = JSON.parse(
+      fake.getItem(STORAGE_KEYS.dailyQuestLog) ?? '[]'
+    ) as DailyQuestDay[];
+    expect(persisted[0]?.requiredCompletions.SOC).toBe(1);
+
+    store.teardown();
+  });
+
+  it('migrates a legacy open day on load before the first render', () => {
+    vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
+    const fake = stubStorage();
+    const legacyDay: DailyQuestDay = {
+      date: TODAY,
+      selectedTaskIdPerStat: {},
+      requiredCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 2 },
+      actualCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 1 },
+      netPointsChange: 3,
+      freezeUsed: false,
+      closed: false,
+      lifetimeXPEnd: null,
+      levelEnd: null,
+      rankEnd: null,
+    };
+    seed(fake, {
+      tasks: [anchorTask()],
+      dailyQuestLog: [legacyDay],
+      userState: { ...createDefaultUserState(TODAY), penaltyStats: ['SOC'] },
+    });
+    const store = createAppStore({ root: null, newId: idFactory() });
+
+    const state = read<AppState>(store);
+
+    expect(state.dailyQuestLog[0]?.requiredCompletions.SOC).toBe(1);
+    expect(state.userState.penaltyStats).toEqual([]);
+    expect(
+      JSON.parse(fake.getItem(STORAGE_KEYS.dailyQuestLog) ?? '[]') as DailyQuestDay[]
+    ).toHaveLength(1);
+
+    store.teardown();
+  });
+
   it('reports a blocked rank-up with the gate threshold', () => {
     vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
     const fake = stubStorage();
@@ -556,6 +630,44 @@ describe('createAppStore', () => {
       threshold: 27,
       current: 5,
     });
+
+    store.teardown();
+  });
+
+  it('loads a legacy 2x requirement as a single completion and clears the old flag', () => {
+    vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
+    const fake = stubStorage();
+    seed(fake, {
+      tasks: [
+        {
+          id: 'task0002',
+          familyName: 'Chat 1 temen',
+          stat: 'SOC',
+          isAnchor: true,
+          variants: [{ tier: 'easy', description: '1 chat', points: 5 }],
+          createdAt: '2026-10-01T08:00:00+07:00',
+        },
+      ],
+      dailyQuestLog: [
+        {
+          date: TODAY,
+          selectedTaskIdPerStat: { SOC: 'task0002' },
+          requiredCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 2 },
+          actualCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 1 },
+          netPointsChange: 3,
+          freezeUsed: false,
+          closed: false,
+          lifetimeXPEnd: null,
+          levelEnd: null,
+          rankEnd: null,
+        },
+      ],
+    });
+    const store = createAppStore({ root: null, newId: idFactory() });
+
+    expect(read<AppState>(store).userState.penaltyStats).toEqual([]);
+    expect(read<AppState>(store).dailyQuestLog[0]?.requiredCompletions.SOC).toBe(1);
+    expect(read(store.questRows)).toHaveLength(1);
 
     store.teardown();
   });
@@ -1304,6 +1416,33 @@ describe('penalty notice store', () => {
 
     expect(read(store.penaltyNotice)).not.toBeNull();
     expect(read(store.saveError)).toBe('QUOTA');
+
+    store.teardown();
+  });
+
+  it('writes the notice ledger before the game state (D24)', () => {
+    vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
+    const fake = stubStorage();
+    seed(fake, {
+      tasks: [anchorTask()],
+      userState: {
+        ...createDefaultUserState('2026-10-10'),
+        lifetimeXP: 100,
+        wallet: 100,
+        lastRolloverDate: '2026-10-10',
+      },
+    });
+    const calls: string[] = [];
+    const original = fake.setItem.bind(fake);
+    vi.spyOn(fake, 'setItem').mockImplementation((key, value) => {
+      calls.push(key);
+      original(key, value);
+    });
+
+    const store = createAppStore({ root: null, newId: idFactory() });
+
+    expect(calls).toContain(PENALTY_NOTICE_KEY);
+    expect(calls.indexOf(PENALTY_NOTICE_KEY)).toBeLessThan(calls.indexOf(STORAGE_KEYS.userState));
 
     store.teardown();
   });

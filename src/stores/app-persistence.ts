@@ -1,3 +1,4 @@
+import { migratePenaltyState } from '../engine/migrate';
 import type { AppState } from '../engine/state';
 import {
   loadState,
@@ -27,7 +28,7 @@ function toAppState(schema: StorageSchema): AppState {
 export function loadAppState(today: string): LoadedAppState {
   const loaded = loadState(today);
 
-  return { state: toAppState(loaded.state), report: loaded.report };
+  return { state: migratePenaltyState(toAppState(loaded.state)), report: loaded.report };
 }
 
 /** Persists the whole state in the fixed key order and returns the first failed write, if any. */

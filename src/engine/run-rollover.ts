@@ -5,6 +5,7 @@ import { completionCount, hasRequiredStats, requiredForActiveStats, zeroCounts }
 import { applyRowPenalty, buildRequired } from './evaluation';
 import { getQuestStats, selectDailyTasks } from './daily';
 import { level } from './level';
+import { migratePenaltyState } from './migrate';
 import { deriveDayRows, missedDayRows } from './row-penalty';
 import { resolveRank } from './rank';
 import type { AppState } from './state';
@@ -57,7 +58,7 @@ export function runRollover(
   today: LocalDate,
   newId: () => string
 ): RolloverResult {
-  const migrated = state;
+  const migrated = migratePenaltyState(state);
   const { userState } = migrated;
 
   if (today < userState.lastRolloverDate) {
