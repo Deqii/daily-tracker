@@ -10,7 +10,6 @@ export interface RankConfig {
   readonly freezesPerWeek: number;
   readonly maxPointsPerTask: number | null;
   readonly xpMultiplier: number;
-  readonly penalty: number;
 }
 
 interface RankParams {
@@ -19,7 +18,6 @@ interface RankParams {
   freezesPerWeek: number;
   maxPointsPerTask: number | null;
   xpMultiplier: number;
-  penalty: number;
 }
 
 const RANK_PARAMS = [
@@ -29,7 +27,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 1,
     maxPointsPerTask: 15,
     xpMultiplier: 0.5,
-    penalty: 5,
   },
   {
     rank: 'D',
@@ -37,7 +34,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 1,
     maxPointsPerTask: 25,
     xpMultiplier: 0.7,
-    penalty: 8,
   },
   {
     rank: 'C',
@@ -45,7 +41,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 2,
     maxPointsPerTask: 40,
     xpMultiplier: 0.85,
-    penalty: 13,
   },
   {
     rank: 'B',
@@ -53,7 +48,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 2,
     maxPointsPerTask: 60,
     xpMultiplier: 1,
-    penalty: 20,
   },
   {
     rank: 'A',
@@ -61,7 +55,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 3,
     maxPointsPerTask: 90,
     xpMultiplier: 1.15,
-    penalty: 30,
   },
   {
     rank: 'S',
@@ -69,7 +62,6 @@ const RANK_PARAMS = [
     freezesPerWeek: 3,
     maxPointsPerTask: null,
     xpMultiplier: 1.3,
-    penalty: 45,
   },
 ] as const satisfies readonly RankParams[];
 

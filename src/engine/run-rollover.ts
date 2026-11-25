@@ -2,10 +2,11 @@ import { eachDay } from '../lib/date';
 import type { PenaltyNotice, PenaltyNoticeDay, PenaltyNoticeRankDown } from './penalty-notice';
 import type { DailyQuestDay, LocalDate, MilestoneEvent, Rank, Stat, Task } from '../lib/types';
 import { completionCount, hasRequiredStats, requiredForActiveStats, zeroCounts } from './day';
-import { applyPenalty, buildRequired, evaluateDay, nextPenaltyStats } from './evaluation';
+import { applyRowPenalty, buildRequired } from './evaluation';
 import { getQuestStats, selectDailyTasks } from './daily';
 import { level } from './level';
-import { getRankConfig, resolveRank } from './rank';
+import { deriveDayRows, missedDayRows } from './row-penalty';
+import { resolveRank } from './rank';
 import type { AppState } from './state';
 import { closeDayStreak, type StreakState } from './streak';
 import { applyTitleUnlocks } from './titles';
@@ -18,17 +19,16 @@ export interface RolloverResult {
 
 /**
  * The open-day log entry PRD §7.7 step 3: `selectDailyTasks` and `buildRequired` against the current
- * tasks and the penalty flags carried into today, zero counts, and empty snapshots.
+ * tasks, zero counts, and empty snapshots.
  */
 const openDayEntry = (
   tasks: readonly Task[],
   questStats: readonly Stat[],
-  penaltyStats: readonly Stat[],
   date: LocalDate
 ): DailyQuestDay => ({
   date,
   selectedTaskIdPerStat: selectDailyTasks(tasks, date),
-  requiredCompletions: buildRequired(questStats, penaltyStats),
+  requiredCompletions: buildRequired(questStats),
   actualCompletions: zeroCounts(),
   netPointsChange: 0,
   freezeUsed: false,
@@ -40,44 +40,48 @@ const openDayEntry = (
 
 /**
  * Closes every day from `lastRolloverDate` up to the day before `today`, then opens `today`
- * (PRD §7.7, decisions D3, D7, D24). A day without a stored entry is created with all-zero counts.
- * Each day applies the missed-stat penalty with the rank held at the start of that day, recomputes
- * the streak, and closes with end-of-day snapshots; a rank drop emits a `rankDown` event dated that
- * day. Newly unlocked titles are stored through the title helper. Returns `{ state, events,
- * penaltyNotice }` where `events` are the milestone events created by this call and
- * `penaltyNotice` is the pure summary of the days that were missed (persistence and merging stay
- * in the store). `today` at or before `lastRolloverDate` changes nothing except ensuring the open
- * day's log entry exists, so a second call with the same `today` returns the same state. The input
- * state is never mutated.
+ * (PRD §7.7, decisions D3, D7, D24, D26). A day without a stored entry is created with all-zero
+ * counts. Each day derives its quest rows (anchors plus one rotating pick per quest-active stat,
+ * restricted to tasks created before that day), treats every row with no completion that day as a
+ * miss, and deducts the row's awarded points from its stat and from Lifetime XP and Wallet with each
+ * pool floored separately. The rank held when the day is closed, before that day's own penalties,
+ * prices each row. A rank drop emits
+ * a `rankDown` event dated that day. Newly unlocked titles are stored through the title helper.
+ * Returns `{ state, events, penaltyNotice }` where `events` are the milestone events created by this
+ * call and `penaltyNotice` is the pure summary of the days with a real deduction. `today` at or
+ * before `lastRolloverDate` changes nothing except ensuring the open day's log entry exists, so a
+ * second call with the same `today` returns the same state. The input state is never mutated.
  */
 export function runRollover(
   state: AppState,
   today: LocalDate,
   newId: () => string
 ): RolloverResult {
-  const { userState } = state;
+  const migrated = state;
+  const { userState } = migrated;
 
   if (today < userState.lastRolloverDate) {
-    return { state, events: [], penaltyNotice: null };
+    return { state: migrated, events: [], penaltyNotice: null };
   }
 
-  const questStats = getQuestStats(state.tasks);
+  const questStats = getQuestStats(migrated.tasks);
   const daysToClose = eachDay(userState.lastRolloverDate, today);
 
-  const openToday = (penaltyStats: readonly Stat[]): DailyQuestDay =>
-    openDayEntry(state.tasks, questStats, penaltyStats, today);
+  const openToday = (): DailyQuestDay => openDayEntry(migrated.tasks, questStats, today);
 
   if (daysToClose.length === 0) {
-    const hasOpenDay = state.dailyQuestLog.some((day) => day.date === userState.lastRolloverDate);
+    const hasOpenDay = migrated.dailyQuestLog.some(
+      (day) => day.date === userState.lastRolloverDate
+    );
 
     if (hasOpenDay) {
-      return { state, events: [], penaltyNotice: null };
+      return { state: migrated, events: [], penaltyNotice: null };
     }
 
     return {
       state: {
-        ...state,
-        dailyQuestLog: [...state.dailyQuestLog, openToday(userState.penaltyStats)],
+        ...migrated,
+        dailyQuestLog: [...migrated.dailyQuestLog, openToday()],
       },
       events: [],
       penaltyNotice: null,
@@ -86,7 +90,7 @@ export function runRollover(
 
   let lifetimeXP = userState.lifetimeXP;
   let wallet = userState.wallet;
-  let penaltyStats: Stat[] = userState.penaltyStats;
+  let statXP = { ...userState.statXP };
   let rank: Rank = userState.rank;
   let streakState: StreakState = {
     currentStreak: userState.currentStreak,
@@ -95,29 +99,38 @@ export function runRollover(
   };
 
   const balancesBefore = { xp: lifetimeXP, wallet };
+  const statXPBefore = { ...statXP };
   const levelBefore = level(lifetimeXP);
   const rankBefore = rank;
   const noticeDays: PenaltyNoticeDay[] = [];
   const rankDowns: PenaltyNoticeRankDown[] = [];
 
-  const closedByDate = new Map(state.dailyQuestLog.map((day) => [day.date, day]));
+  const closedByDate = new Map(migrated.dailyQuestLog.map((day) => [day.date, day]));
   const events: MilestoneEvent[] = [];
 
   for (const date of daysToClose) {
     const stored = closedByDate.get(date);
-    const required = stored?.requiredCompletions ?? buildRequired(questStats, penaltyStats);
+    const required = stored?.requiredCompletions ?? buildRequired(questStats);
     const actualCompletions = stored?.actualCompletions ?? zeroCounts();
 
     const effectiveRequired = requiredForActiveStats(required, questStats);
 
+    // The field name is fixed by the prototype. Its meaning: the rank held when this day is closed,
+    // before this day's own penalties are applied. The Today skip label uses the current rank, which
+    // is that same rank at the moment the day closes.
     const rankAtStart = rank;
-    const { missed, satisfied } = evaluateDay(effectiveRequired, actualCompletions);
+    const rows = deriveDayRows(
+      migrated.tasks,
+      stored?.selectedTaskIdPerStat ?? {},
+      date,
+      rankAtStart
+    );
+    const missedRows = missedDayRows(rows, migrated.completions, date);
 
-    const penalty = applyPenalty({ lifetimeXP, wallet }, rank, missed.length);
+    const penalty = applyRowPenalty({ lifetimeXP, wallet, statXP }, missedRows);
     lifetimeXP = penalty.lifetimeXP;
     wallet = penalty.wallet;
-
-    penaltyStats = nextPenaltyStats(penaltyStats, missed, satisfied, questStats);
+    statXP = penalty.statXP;
 
     const streak = closeDayStreak(
       streakState,
@@ -131,7 +144,7 @@ export function runRollover(
     streakState = streak.streakState;
 
     const nextLevel = level(lifetimeXP);
-    const resolution = resolveRank(rank, nextLevel, userState.statXP);
+    const resolution = resolveRank(rank, nextLevel, statXP);
 
     if (resolution.change === 'down') {
       events.push({
@@ -145,18 +158,26 @@ export function runRollover(
       rankDowns.push({ localDate: date, from: rank, to: resolution.rank });
     }
 
-    if (missed.length > 0) {
+    const deductedSomething =
+      penalty.xpDeducted > 0 || penalty.walletDeducted > 0 || penalty.statXPDeducted.length > 0;
+
+    if (missedRows.length > 0 && deductedSomething) {
       noticeDays.push({
         date,
         rankAtStart,
-        missed: missed.map((stat) => ({
-          stat,
-          actual: actualCompletions[stat],
-          required: effectiveRequired[stat],
+        missed: missedRows.map((row) => ({
+          taskId: row.taskId,
+          taskName: row.taskName,
+          stat: row.stat,
+          points: row.points,
         })),
-        nominalDeduction: getRankConfig(rank).penalty * missed.length,
+        statXPDeducted: penalty.statXPDeducted.map((entry) => ({
+          stat: entry.stat,
+          deducted: entry.deducted,
+        })),
         xpDeducted: penalty.xpDeducted,
         walletDeducted: penalty.walletDeducted,
+        nominalDeduction: penalty.nominalDeduction,
         freezeUsed: streak.freezeUsed,
       });
     }
@@ -188,24 +209,25 @@ export function runRollover(
   }
 
   const afterClose: AppState = {
-    ...state,
+    ...migrated,
     dailyQuestLog: [...closedByDate.values()],
     userState: {
       ...userState,
       lifetimeXP,
       wallet,
+      statXP,
       rank,
       currentStreak: streakState.currentStreak,
       freezesUsedThisWeek: streakState.freezesUsedThisWeek,
       lastFreezeWeekReset: streakState.lastFreezeWeekReset,
-      penaltyStats,
+      penaltyStats: [],
     },
-    milestoneEvents: [...state.milestoneEvents, ...events],
+    milestoneEvents: [...migrated.milestoneEvents, ...events],
   };
 
   const withToday: AppState = {
     ...afterClose,
-    dailyQuestLog: [...afterClose.dailyQuestLog, openToday(penaltyStats)],
+    dailyQuestLog: [...afterClose.dailyQuestLog, openToday()],
     userState: { ...afterClose.userState, lastRolloverDate: today },
   };
 
@@ -213,16 +235,17 @@ export function runRollover(
     noticeDays.length === 0
       ? null
       : {
-          version: 1,
+          version: 2,
           forDate: today,
           days: noticeDays,
           balancesBefore,
           balancesAfter: { xp: lifetimeXP, wallet },
+          statXPBefore,
+          statXPAfter: { ...statXP },
           levelBefore,
           levelAfter: level(lifetimeXP),
           rankBefore,
           rankAfter: rank,
-          penaltyStats,
           rankDowns,
         };
 

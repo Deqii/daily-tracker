@@ -4,14 +4,17 @@ import type {
   PenaltyNoticeDay,
   PenaltyNoticeMiss,
   PenaltyNoticeRankDown,
+  PenaltyNoticeStatDeduction,
 } from '../engine/penalty-notice';
 import type { LocalDate, Rank, Stat } from './types';
+import { STATS } from './types';
 
 export type {
   PenaltyNotice,
   PenaltyNoticeDay,
   PenaltyNoticeMiss,
   PenaltyNoticeRankDown,
+  PenaltyNoticeStatDeduction,
 } from '../engine/penalty-notice';
 
 export const PENALTY_NOTICE_KEY = 'daily-tracker:penaltyNotice';
@@ -51,13 +54,22 @@ function isPositiveInteger(value: unknown): value is number {
   return isNonNegativeInteger(value) && value > 0;
 }
 
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0;
+}
+
 function isNoticeMiss(value: unknown): value is PenaltyNoticeMiss {
   return (
     isRecord(value) &&
+    isNonEmptyString(value.taskId) &&
+    isNonEmptyString(value.taskName) &&
     isStat(value.stat) &&
-    isNonNegativeInteger(value.actual) &&
-    isPositiveInteger(value.required)
+    isPositiveInteger(value.points)
   );
+}
+
+function isStatDeduction(value: unknown): value is PenaltyNoticeStatDeduction {
+  return isRecord(value) && isStat(value.stat) && isPositiveInteger(value.deducted);
 }
 
 function isNoticeDay(value: unknown): value is PenaltyNoticeDay {
@@ -68,6 +80,8 @@ function isNoticeDay(value: unknown): value is PenaltyNoticeDay {
     Array.isArray(value.missed) &&
     value.missed.length > 0 &&
     value.missed.every(isNoticeMiss) &&
+    Array.isArray(value.statXPDeducted) &&
+    value.statXPDeducted.every(isStatDeduction) &&
     isNonNegativeInteger(value.nominalDeduction) &&
     isNonNegativeInteger(value.xpDeducted) &&
     isNonNegativeInteger(value.walletDeducted) &&
@@ -83,26 +97,34 @@ function isBalances(value: unknown): value is { readonly xp: number; readonly wa
   return isRecord(value) && isNonNegativeInteger(value.xp) && isNonNegativeInteger(value.wallet);
 }
 
+function isStatXP(value: unknown): value is Record<Stat, number> {
+  return isRecord(value) && STATS.every((stat) => isNonNegativeInteger(value[stat]));
+}
+
 export function isPenaltyNotice(value: unknown): value is PenaltyNotice {
   return (
     isRecord(value) &&
-    value.version === 1 &&
+    value.version === 2 &&
     isLocalDate(value.forDate) &&
     Array.isArray(value.days) &&
     value.days.every(isNoticeDay) &&
     isBalances(value.balancesBefore) &&
     isBalances(value.balancesAfter) &&
+    isStatXP(value.statXPBefore) &&
+    isStatXP(value.statXPAfter) &&
     isPositiveInteger(value.levelBefore) &&
     isPositiveInteger(value.levelAfter) &&
     isRank(value.rankBefore) &&
     isRank(value.rankAfter) &&
-    Array.isArray(value.penaltyStats) &&
-    value.penaltyStats.every(isStat) &&
     Array.isArray(value.rankDowns) &&
     value.rankDowns.every(isRankDown)
   );
 }
 
+/**
+ * Reads the local notice ledger. A version 1 ledger (the old 2x summary) is cleared safely, and so
+ * is a malformed one; neither can block the app.
+ */
 export function readPenaltyNotice(): PenaltyNotice | null {
   const raw = readPreference(PENALTY_NOTICE_KEY);
 
@@ -177,9 +199,9 @@ export function mergePenaltyNotices(
     forDate: incoming.forDate,
     days: [...daysByDate.values()].sort((left, right) => left.date.localeCompare(right.date)),
     balancesAfter: incoming.balancesAfter,
+    statXPAfter: { ...incoming.statXPAfter },
     levelAfter: incoming.levelAfter,
     rankAfter: incoming.rankAfter,
-    penaltyStats: [...incoming.penaltyStats],
     rankDowns: [...rankDownsByKey.values()].sort((left, right) =>
       left.localDate.localeCompare(right.localDate)
     ),

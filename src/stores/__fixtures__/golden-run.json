@@ -145,7 +145,6 @@
     {
       "name": "rollover to day 2",
       "writes": [
-        "daily-tracker:penaltyNotice",
         "daily-tracker:tasks",
         "daily-tracker:completions",
         "daily-tracker:dailyQuestLog",
@@ -156,15 +155,14 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-12\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":106,\"wallet\":106},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"DISC\"],\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":106,\"wallet\":106,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":1,\"freezesUsedThisWeek\":0,\"lastFreezeWeekReset\":\"2026-10-05\",\"penaltyStats\":[\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-12\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":111,\"wallet\":111,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":1,\"freezesUsedThisWeek\":0,\"lastFreezeWeekReset\":\"2026-10-05\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-12\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -175,41 +173,7 @@
       },
       "rankAttr": "E",
       "milestoneEvents": [],
-      "penaltyNotice": {
-        "version": 1,
-        "forDate": "2026-10-12",
-        "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          }
-        ],
-        "balancesBefore": {
-          "xp": 111,
-          "wallet": 111
-        },
-        "balancesAfter": {
-          "xp": 106,
-          "wallet": 106
-        },
-        "levelBefore": 3,
-        "levelAfter": 3,
-        "rankBefore": "E",
-        "rankAfter": "E",
-        "penaltyStats": ["DISC"],
-        "rankDowns": []
-      },
+      "penaltyNotice": null,
       "timerEvents": [
         {
           "kind": "clear"
@@ -234,15 +198,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-13\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":86,\"wallet\":86},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-13\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":97,\"wallet\":97},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":20,\"VIT\":20,\"INT\":20,\"DISC\":17,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":86,\"wallet\":86,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":1,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-13\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":97,\"wallet\":97,\"statXP\":{\"STR\":20,\"VIT\":20,\"INT\":20,\"DISC\":17,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":1,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-13\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -254,52 +218,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-13",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           }
         ],
@@ -308,14 +279,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 86,
-          "wallet": 86
+          "xp": 97,
+          "wallet": 97
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 20,
+          "VIT": 20,
+          "INT": 20,
+          "DISC": 17,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": [
@@ -342,15 +326,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":66,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":83,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -362,52 +346,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -415,29 +406,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -446,14 +459,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": [
@@ -479,15 +505,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[]",
         "daily-tracker:rewards": "[{\"id\":\"id0007\",\"title\":\"Coffee\",\"cost\":5,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":66,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":83,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[],\"totalCompletions\":3,\"totalPurchases\":0,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -499,52 +525,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -552,29 +585,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -583,14 +638,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -608,15 +676,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[{\"id\":\"id0007\",\"title\":\"Coffee\",\"cost\":5,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -628,52 +696,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -681,29 +756,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -712,14 +809,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -737,15 +847,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[{\"id\":\"id0007\",\"title\":\"Tea\",\"cost\":7,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -757,52 +867,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -810,29 +927,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -841,14 +980,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -866,15 +1018,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -886,52 +1038,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -939,29 +1098,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -970,14 +1151,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -995,15 +1189,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0003\",\"familyName\":\"Inbox zero\",\"stat\":\"DISC\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1015,52 +1209,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -1068,29 +1269,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -1099,14 +1322,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -1124,15 +1360,15 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
-        "daily-tracker:penaltyNotice": "{\"version\":1,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-11\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"DISC\",\"actual\":0,\"required\":1}],\"nominalDeduction\":5,\"xpDeducted\":5,\"walletDeducted\":5,\"freezeUsed\":false},{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":1},{\"stat\":\"VIT\",\"actual\":0,\"required\":1},{\"stat\":\"INT\",\"actual\":0,\"required\":1},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"stat\":\"STR\",\"actual\":0,\"required\":2},{\"stat\":\"VIT\",\"actual\":0,\"required\":2},{\"stat\":\"INT\",\"actual\":0,\"required\":2},{\"stat\":\"DISC\",\"actual\":0,\"required\":2}],\"nominalDeduction\":20,\"xpDeducted\":20,\"walletDeducted\":20,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":66,\"wallet\":66},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"rankDowns\":[]}",
+        "daily-tracker:penaltyNotice": "{\"version\":2,\"forDate\":\"2026-10-14\",\"days\":[{\"date\":\"2026-10-12\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":true},{\"date\":\"2026-10-13\",\"rankAtStart\":\"E\",\"missed\":[{\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"points\":3},{\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"points\":3},{\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"points\":5},{\"taskId\":\"id0003\",\"taskName\":\"Inbox zero\",\"stat\":\"DISC\",\"points\":3}],\"statXPDeducted\":[{\"stat\":\"STR\",\"deducted\":3},{\"stat\":\"VIT\",\"deducted\":3},{\"stat\":\"INT\",\"deducted\":5},{\"stat\":\"DISC\",\"deducted\":3}],\"xpDeducted\":14,\"walletDeducted\":14,\"nominalDeduction\":14,\"freezeUsed\":false}],\"balancesBefore\":{\"xp\":111,\"wallet\":111},\"balancesAfter\":{\"xp\":83,\"wallet\":83},\"statXPBefore\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"statXPAfter\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"levelBefore\":3,\"levelAfter\":3,\"rankBefore\":\"E\",\"rankAfter\":\"E\",\"rankDowns\":[]}",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1144,52 +1380,59 @@
       "rankAttr": "E",
       "milestoneEvents": [],
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-10-14",
         "days": [
-          {
-            "date": "2026-10-11",
-            "rankAtStart": "E",
-            "missed": [
-              {
-                "stat": "DISC",
-                "actual": 0,
-                "required": 1
-              }
-            ],
-            "nominalDeduction": 5,
-            "xpDeducted": 5,
-            "walletDeducted": 5,
-            "freezeUsed": false
-          },
           {
             "date": "2026-10-12",
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": true
           },
           {
@@ -1197,29 +1440,51 @@
             "rankAtStart": "E",
             "missed": [
               {
+                "taskId": "id0000",
+                "taskName": "Morning plank",
                 "stat": "STR",
-                "actual": 0,
-                "required": 2
+                "points": 3
+              },
+              {
+                "taskId": "id0001",
+                "taskName": "Evening walk",
+                "stat": "VIT",
+                "points": 3
+              },
+              {
+                "taskId": "id0002",
+                "taskName": "Read a chapter",
+                "stat": "INT",
+                "points": 5
+              },
+              {
+                "taskId": "id0003",
+                "taskName": "Inbox zero",
+                "stat": "DISC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 3
               },
               {
                 "stat": "VIT",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               },
               {
                 "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "deducted": 5
               },
               {
                 "stat": "DISC",
-                "actual": 0,
-                "required": 2
+                "deducted": 3
               }
             ],
-            "nominalDeduction": 20,
-            "xpDeducted": 20,
-            "walletDeducted": 20,
+            "xpDeducted": 14,
+            "walletDeducted": 14,
+            "nominalDeduction": 14,
             "freezeUsed": false
           }
         ],
@@ -1228,14 +1493,27 @@
           "wallet": 111
         },
         "balancesAfter": {
-          "xp": 66,
-          "wallet": 66
+          "xp": 83,
+          "wallet": 83
+        },
+        "statXPBefore": {
+          "STR": 23,
+          "VIT": 23,
+          "INT": 25,
+          "DISC": 20,
+          "SOC": 20
+        },
+        "statXPAfter": {
+          "STR": 17,
+          "VIT": 17,
+          "INT": 15,
+          "DISC": 14,
+          "SOC": 20
         },
         "levelBefore": 3,
         "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": ["STR", "VIT", "INT", "DISC"],
         "rankDowns": []
       },
       "timerEvents": []
@@ -1245,14 +1523,14 @@
       "writes": [],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":61,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":78,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1279,14 +1557,14 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":50,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":50,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1313,14 +1591,14 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[{\"id\":\"id0009\",\"title\":\"Quota\",\"cost\":1,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":50,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":50,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": "QUOTA",
       "loadReport": {
@@ -1347,14 +1625,14 @@
       ],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[{\"id\":\"id0009\",\"title\":\"Quota\",\"cost\":1,\"createdAt\":\"2026-10-14T09:00:00+07:00\"},{\"id\":\"id0010\",\"title\":\"Recovery\",\"cost\":1,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":50,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":50,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1373,14 +1651,14 @@
       "writes": [],
       "storage": {
         "daily-tracker:completions": "[{\"id\":\"id0004\",\"taskId\":\"id0000\",\"taskName\":\"Morning plank\",\"stat\":\"STR\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0005\",\"taskId\":\"id0001\",\"taskName\":\"Evening walk\",\"stat\":\"VIT\",\"variantTier\":null,\"pointsAwarded\":3,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"},{\"id\":\"id0006\",\"taskId\":\"id0002\",\"taskName\":\"Read a chapter\",\"stat\":\"INT\",\"variantTier\":null,\"pointsAwarded\":5,\"completedAt\":\"2026-10-11T09:00:00+07:00\",\"localDate\":\"2026-10-11\"}]",
-        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":6,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":106,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":86,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":2,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-20,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":66,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":2,\"VIT\":2,\"INT\":2,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
+        "daily-tracker:dailyQuestLog": "[{\"date\":\"2026-10-11\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"netPointsChange\":11,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":111,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-12\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":true,\"closed\":true,\"lifetimeXPEnd\":97,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-13\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\",\"DISC\":\"id0003\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":1,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":-14,\"freezeUsed\":false,\"closed\":true,\"lifetimeXPEnd\":83,\"levelEnd\":3,\"rankEnd\":\"E\"},{\"date\":\"2026-10-14\",\"selectedTaskIdPerStat\":{\"VIT\":\"id0001\"},\"requiredCompletions\":{\"STR\":1,\"VIT\":1,\"INT\":1,\"DISC\":0,\"SOC\":0},\"actualCompletions\":{\"STR\":0,\"VIT\":0,\"INT\":0,\"DISC\":0,\"SOC\":0},\"netPointsChange\":0,\"freezeUsed\":false,\"closed\":false,\"lifetimeXPEnd\":null,\"levelEnd\":null,\"rankEnd\":null}]",
         "daily-tracker:milestoneEvents": "[]",
         "daily-tracker:rewardPurchases": "[{\"id\":\"id0008\",\"rewardId\":\"id0007\",\"rewardTitle\":\"Coffee\",\"costAtPurchase\":5,\"purchasedAt\":\"2026-10-14T09:00:00+07:00\",\"localDate\":\"2026-10-14\"}]",
         "daily-tracker:rewards": "[{\"id\":\"id0009\",\"title\":\"Quota\",\"cost\":1,\"createdAt\":\"2026-10-14T09:00:00+07:00\"},{\"id\":\"id0010\",\"title\":\"Recovery\",\"cost\":1,\"createdAt\":\"2026-10-14T09:00:00+07:00\"}]",
         "daily-tracker:schemaVersion": "2",
         "daily-tracker:tasks": "[{\"id\":\"id0000\",\"familyName\":\"Morning plank v2\",\"stat\":\"STR\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":7}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0001\",\"familyName\":\"Evening walk\",\"stat\":\"VIT\",\"isAnchor\":false,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":5}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"},{\"id\":\"id0002\",\"familyName\":\"Read a chapter\",\"stat\":\"INT\",\"isAnchor\":true,\"variants\":[{\"tier\":\"easy\",\"description\":\"one\",\"points\":10}],\"createdAt\":\"2026-10-11T09:00:00+07:00\"}]",
         "daily-tracker:theme": "\"dark\"",
-        "daily-tracker:userState": "{\"lifetimeXP\":66,\"wallet\":50,\"statXP\":{\"STR\":23,\"VIT\":23,\"INT\":25,\"DISC\":20,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[\"STR\",\"VIT\",\"INT\",\"DISC\"],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
+        "daily-tracker:userState": "{\"lifetimeXP\":83,\"wallet\":50,\"statXP\":{\"STR\":17,\"VIT\":17,\"INT\":15,\"DISC\":14,\"SOC\":20},\"rank\":\"E\",\"currentStreak\":0,\"freezesUsedThisWeek\":1,\"lastFreezeWeekReset\":\"2026-10-12\",\"penaltyStats\":[],\"equippedTitle\":null,\"unlockedTitles\":[\"first-reward\"],\"totalCompletions\":3,\"totalPurchases\":1,\"lastRolloverDate\":\"2026-10-14\"}"
       },
       "saveError": null,
       "loadReport": {
@@ -1456,7 +1734,6 @@
     "daily-tracker:rewardPurchases",
     "daily-tracker:milestoneEvents",
     "daily-tracker:userState",
-    "daily-tracker:penaltyNotice",
     "daily-tracker:tasks",
     "daily-tracker:completions",
     "daily-tracker:dailyQuestLog",

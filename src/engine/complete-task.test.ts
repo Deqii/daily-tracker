@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DailyQuestDay, Stat, Task, UserState } from '../lib/types';
+import type { Completion, DailyQuestDay, Stat, Task, UserState } from '../lib/types';
 import { completeTask } from './complete-task';
 import type { AppState } from './state';
 
@@ -64,12 +64,13 @@ const openDay = (overrides: Partial<DailyQuestDay> = {}): DailyQuestDay => ({
 const makeState = (
   options: {
     tasks?: Task[];
+    completions?: Completion[];
     dailyQuestLog?: DailyQuestDay[];
     userState?: Partial<UserState>;
   } = {}
 ): AppState => ({
   tasks: options.tasks ?? [task()],
-  completions: [],
+  completions: options.completions ?? [],
   dailyQuestLog: options.dailyQuestLog ?? [openDay()],
   rewards: [],
   rewardPurchases: [],
@@ -159,12 +160,21 @@ describe('completeTask', () => {
     ).toEqual({ ok: false, error: 'VARIANT_NOT_FOUND' });
   });
 
-  it('returns ROW_LIMIT_REACHED when the row already met its requirement', () => {
-    const day = openDay({ actualCompletions: counts({ STR: 1 }) });
+  it('returns ROW_LIMIT_REACHED when the row is already in the day log', () => {
+    const completion: Completion = {
+      id: 'c1',
+      taskId: 't1',
+      taskName: 'Push up',
+      stat: 'STR',
+      variantTier: null,
+      pointsAwarded: 3,
+      completedAt: '2026-10-10T09:00:00+07:00',
+      localDate: '2026-10-10',
+    };
 
     expect(
       completeTask(
-        makeState({ dailyQuestLog: [day] }),
+        makeState({ completions: [completion] }),
         { taskId: 't1', variantTier: null },
         now,
         ids()
@@ -224,7 +234,7 @@ describe('completeTask', () => {
     expect(value.completion.pointsAwarded).toBe(8);
   });
 
-  it('accepts a second completion on a penalized row and refuses a third', () => {
+  it('refuses a second completion even when the stored requirement is a legacy 2', () => {
     const penalized = openDay({ requiredCompletions: counts({ STR: 2 }) });
     const first = expectOk(
       completeTask(
@@ -236,15 +246,9 @@ describe('completeTask', () => {
     );
 
     expect(first.state.dailyQuestLog[0]?.actualCompletions.STR).toBe(1);
+    expect(first.state.userState.lifetimeXP).toBe(103);
 
-    const second = expectOk(
-      completeTask(first.state, { taskId: 't1', variantTier: null }, now, ids())
-    );
-
-    expect(second.state.dailyQuestLog[0]?.actualCompletions.STR).toBe(2);
-    expect(second.state.userState.lifetimeXP).toBe(106);
-
-    expect(completeTask(second.state, { taskId: 't1', variantTier: null }, now, ids())).toEqual({
+    expect(completeTask(first.state, { taskId: 't1', variantTier: null }, now, ids())).toEqual({
       ok: false,
       error: 'ROW_LIMIT_REACHED',
     });

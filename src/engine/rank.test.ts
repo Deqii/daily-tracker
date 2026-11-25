@@ -73,7 +73,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 1,
       maxPointsPerTask: 15,
       xpMultiplier: 0.5,
-      penalty: 5,
     });
     expect(getRankConfig('D')).toEqual({
       rank: 'D',
@@ -82,7 +81,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 1,
       maxPointsPerTask: 25,
       xpMultiplier: 0.7,
-      penalty: 8,
     });
     expect(getRankConfig('C')).toEqual({
       rank: 'C',
@@ -91,7 +89,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 2,
       maxPointsPerTask: 40,
       xpMultiplier: 0.85,
-      penalty: 13,
     });
     expect(getRankConfig('B')).toEqual({
       rank: 'B',
@@ -100,7 +97,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 2,
       maxPointsPerTask: 60,
       xpMultiplier: 1,
-      penalty: 20,
     });
     expect(getRankConfig('A')).toEqual({
       rank: 'A',
@@ -109,7 +105,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 3,
       maxPointsPerTask: 90,
       xpMultiplier: 1.15,
-      penalty: 30,
     });
     expect(getRankConfig('S')).toEqual({
       rank: 'S',
@@ -118,7 +113,6 @@ describe('getRankConfig', () => {
       freezesPerWeek: 3,
       maxPointsPerTask: null,
       xpMultiplier: 1.3,
-      penalty: 45,
     });
   });
 

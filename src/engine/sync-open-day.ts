@@ -47,7 +47,7 @@ export function syncOpenDay(state: AppState, today: LocalDate): AppState {
     }
   }
 
-  const requiredCompletions = buildRequired(questStats, state.userState.penaltyStats);
+  const requiredCompletions = buildRequired(questStats);
 
   if (
     samePicks(selectedTaskIdPerStat, openDay.selectedTaskIdPerStat) &&

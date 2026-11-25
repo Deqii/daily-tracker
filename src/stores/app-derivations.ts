@@ -1,6 +1,6 @@
 import { passesBalanceGate } from '../engine/balance';
 import { isQuestRow } from '../engine/daily';
-import { hasAnyCompletion, penalizedStats } from '../engine/day';
+import { hasAnyCompletion } from '../engine/day';
 import { level as levelOf, xpForLevel } from '../engine/level';
 import { pointsAwarded } from '../engine/points';
 import { getRankConfig, rank as levelRankOf, resolveRank } from '../engine/rank';
@@ -165,14 +165,9 @@ function toQuestGroups(state: AppState): QuestStatGroup[] {
   return groups;
 }
 
-function toPenaltyStats(state: AppState): Stat[] {
-  const openDay = openDayOf(state);
-
-  if (openDay === undefined) {
-    return [];
-  }
-
-  return penalizedStats(openDay.requiredCompletions);
+/** Temporary bridge until the Today UI drops the legacy penalty flag (issue #184). */
+function toPenaltyStats(_state: AppState): Stat[] {
+  return [];
 }
 
 export const derivations = {

@@ -184,42 +184,37 @@ describe('syncOpenDay', () => {
     const regained = syncOpenDay({ ...lost, tasks: [taskBack] }, TODAY);
 
     expect(lost.dailyQuestLog[0]?.requiredCompletions.STR).toBe(0);
-    expect(regained.dailyQuestLog[0]?.requiredCompletions.STR).toBe(2);
+    expect(regained.dailyQuestLog[0]?.requiredCompletions.STR).toBe(1);
     expect(regained.dailyQuestLog[0]?.actualCompletions.STR).toBe(1);
   });
 
-  it('leaves a penalized inactive stat at 0 and keeps its flag', () => {
+  it('leaves an inactive stat at 0', () => {
     const day = openDay({
       selectedTaskIdPerStat: { VIT: 'gone' },
-      requiredCompletions: counts({ VIT: 2 }),
+      requiredCompletions: counts({ VIT: 1 }),
       actualCompletions: counts({ VIT: 1 }),
     });
-    const state = makeState({
-      tasks: [],
-      dailyQuestLog: [day],
-      userState: { penaltyStats: ['VIT'] },
-    });
+    const state = makeState({ tasks: [], dailyQuestLog: [day] });
     const next = syncOpenDay(state, TODAY);
 
     expect(next.dailyQuestLog[0]?.requiredCompletions.VIT).toBe(0);
-    expect(next.userState.penaltyStats).toEqual(['VIT']);
   });
 
-  it('requires 2 for a stat that becomes active while penalized', () => {
+  it('requires 1 for a stat that becomes active', () => {
     const tasks = [rotating('rINT', 'INT')];
-    const state = makeState({ tasks, userState: { penaltyStats: ['INT'] } });
+    const state = makeState({ tasks });
     const next = syncOpenDay(state, TODAY);
 
-    expect(next.dailyQuestLog[0]?.requiredCompletions).toEqual(counts({ INT: 2 }));
+    expect(next.dailyQuestLog[0]?.requiredCompletions).toEqual(counts({ INT: 1 }));
     expect(next.dailyQuestLog[0]?.selectedTaskIdPerStat).toEqual({ INT: 'rINT' });
   });
 
-  it('requires 1 for a new unpenalized stat and keeps existing penalized stats at 2', () => {
+  it('requires 1 for every active stat, new or existing', () => {
     const tasks = [anchor('aSTR', 'STR'), rotating('rINT', 'INT')];
-    const state = makeState({ tasks, userState: { penaltyStats: ['STR'] } });
+    const state = makeState({ tasks });
     const next = syncOpenDay(state, TODAY);
 
-    expect(next.dailyQuestLog[0]?.requiredCompletions).toEqual(counts({ STR: 2, INT: 1 }));
+    expect(next.dailyQuestLog[0]?.requiredCompletions).toEqual(counts({ STR: 1, INT: 1 }));
     expect(next.dailyQuestLog[0]?.selectedTaskIdPerStat).toEqual({ INT: 'rINT' });
   });
 

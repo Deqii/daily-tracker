@@ -228,9 +228,9 @@ describe('createAppStore', () => {
 
     expect(closed?.closed).toBe(true);
     expect(closed?.freezeUsed).toBe(true);
-    expect(closed?.netPointsChange).toBe(-5);
-    expect(state.userState.lifetimeXP).toBe(95);
-    expect(state.userState.wallet).toBe(95);
+    expect(closed?.netPointsChange).toBe(-3);
+    expect(state.userState.lifetimeXP).toBe(97);
+    expect(state.userState.wallet).toBe(97);
     expect(state.userState.lastRolloverDate).toBe(TODAY);
 
     store.teardown();
@@ -353,7 +353,6 @@ describe('createAppStore', () => {
     expect(read(store.statXP)).toEqual({ STR: 16, VIT: 12, INT: 20, DISC: 10, SOC: 7 });
     expect(read(store.freezesLeft)).toBe(1);
     expect(read(store.streak)).toBe(0);
-    expect(read(store.penaltyStats)).toEqual([]);
 
     const rows = read(store.questRows);
     expect(rows).toHaveLength(1);
@@ -557,42 +556,6 @@ describe('createAppStore', () => {
       threshold: 27,
       current: 5,
     });
-
-    store.teardown();
-  });
-
-  it('derives the penalized stats from the open day requirement', () => {
-    vi.setSystemTime(new Date(2026, 9, 11, 9, 0, 0));
-    const fake = stubStorage();
-    seed(fake, {
-      tasks: [
-        {
-          id: 'task0002',
-          familyName: 'Chat 1 temen',
-          stat: 'SOC',
-          isAnchor: true,
-          variants: [{ tier: 'easy', description: '1 chat', points: 5 }],
-          createdAt: '2026-10-01T08:00:00+07:00',
-        },
-      ],
-      dailyQuestLog: [
-        {
-          date: TODAY,
-          selectedTaskIdPerStat: { SOC: 'task0002' },
-          requiredCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 2 },
-          actualCompletions: { STR: 0, VIT: 0, INT: 0, DISC: 0, SOC: 1 },
-          netPointsChange: 3,
-          freezeUsed: false,
-          closed: false,
-          lifetimeXPEnd: null,
-          levelEnd: null,
-          rankEnd: null,
-        },
-      ],
-    });
-    const store = createAppStore({ root: null, newId: idFactory() });
-
-    expect(read(store.penaltyStats)).toEqual(['SOC']);
 
     store.teardown();
   });
@@ -1237,13 +1200,14 @@ describe('penalty notice store', () => {
   });
 
   const storedNotice = (): PenaltyNotice => ({
-    version: 1,
+    version: 2,
     forDate: '2026-10-10',
     days: [
       {
         date: '2026-10-09',
         rankAtStart: 'E',
-        missed: [{ stat: 'STR', actual: 0, required: 1 }],
+        missed: [{ taskId: 'task0001', taskName: 'Push up', stat: 'STR', points: 5 }],
+        statXPDeducted: [{ stat: 'STR', deducted: 5 }],
         nominalDeduction: 5,
         xpDeducted: 5,
         walletDeducted: 5,
@@ -1252,11 +1216,12 @@ describe('penalty notice store', () => {
     ],
     balancesBefore: { xp: 100, wallet: 100 },
     balancesAfter: { xp: 95, wallet: 95 },
+    statXPBefore: { STR: 10, VIT: 10, INT: 10, DISC: 10, SOC: 10 },
+    statXPAfter: { STR: 5, VIT: 10, INT: 10, DISC: 10, SOC: 10 },
     levelBefore: 3,
     levelAfter: 3,
     rankBefore: 'E',
     rankAfter: 'E',
-    penaltyStats: ['STR'],
     rankDowns: [],
   });
 
