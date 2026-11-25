@@ -158,8 +158,6 @@ const scenarios: readonly Scenario[] = [
 
       await expect(row).toHaveAttribute('aria-checked', 'true');
       await expect(row).toHaveClass(/done/);
-      // Int is not a 2x stat, so the row keeps no counter.
-      await expect(row.locator('.need')).toHaveCount(0);
 
       const xp = lifetimeXp(before.level, before.xpIntoLevel) + awarded;
       const level = levelOf(xp);
@@ -177,42 +175,28 @@ const scenarios: readonly Scenario[] = [
     },
   },
   {
-    name: 'complete Chat 1 teman twice',
-    slug: 'clear-penalty',
+    name: 'complete Chat 1 teman',
+    slug: 'complete-soc',
     async act(page) {
-      const row = page.locator('.qrow[data-i="4"]');
-
-      await row.click();
-      await expect(row.locator('.need')).toHaveText('1/2');
-      await row.click();
+      await page.locator('.qrow[data-i="4"]').click();
     },
     async assertEngine(page, before) {
       const awarded = pointsAwarded(FIXTURE_NOMINAL, FIXTURE_RANK);
 
-      expect(await number(page, WALLET)).toBe(before.wallet + awarded * 2);
+      expect(await number(page, WALLET)).toBe(before.wallet + awarded);
 
       const row = page.locator('.qrow[data-i="4"]');
 
       await expect(row).toHaveAttribute('aria-checked', 'true');
-      await expect(row.locator('.need')).toHaveText('2/2');
+      await expect(row).toHaveClass(/done/);
+      await expect(row).toContainText(`+${awarded}`);
 
-      // The zone is cleared: green border, green title, the cleared texts, and the
-      // timer turns to the success colour.
-      const penalty = page.locator('.penalty');
-
-      await expect(penalty).toHaveClass(/clear/);
-      await expect(penalty.locator('strong')).toHaveText('Penalty cleared');
-      await expect(penalty.locator('.sub').first()).toHaveText('Soc has 2 completions.');
-      // The timer turns to the success colour, which is `--ok` and therefore a
-      // different rgb per theme; it is compared with the title, which is styled
-      // from the same token, instead of with a literal.
-      expect(
-        await penalty.locator('.timer span').evaluate((el) => getComputedStyle(el).color)
-      ).toBe(await penalty.locator('strong').evaluate((el) => getComputedStyle(el).color));
       await expect(page.locator('.quest .row .sub')).toHaveText('4/5');
       await expect(page.locator('.sys p span').first()).toHaveText(
-        'Penalty cleared. Finish the remaining stats.'
+        'Complete every quest row today.'
       );
+      await expect(page.locator('.toast')).toHaveClass(/show/);
+      await expect(page.locator('.toast span')).toHaveText('Chat 1 teman completed');
     },
   },
   {
@@ -382,7 +366,7 @@ function anchor(id: string, familyName: string, stat: Stat): Task {
 }
 
 /** A Today schema with two STR anchors and one VIT row, and no completions today. */
-function twoRowSchema(required: 1 | 2): StorageSchema {
+function twoRowSchema(required: 1 | 2 = 1): StorageSchema {
   const userState = createDefaultUserState(TODAY_DATE);
 
   return {
@@ -409,7 +393,7 @@ function twoRowSchema(required: 1 | 2): StorageSchema {
     ],
     rewards: [],
     rewardPurchases: [],
-    userState: { ...userState, penaltyStats: required === 2 ? ['STR'] : [] },
+    userState,
     milestoneEvents: [],
     theme: 'dark',
   };
@@ -457,7 +441,7 @@ async function todayCompletions(page: Page, taskId: string): Promise<number> {
 }
 
 test.describe('per-row check state', () => {
-  test('checks only the clicked row in a two-row stat (required 1)', async ({ browser }) => {
+  test('checks each row independently in a two-row stat', async ({ browser }) => {
     const page = await openSeeded(browser, twoRowSchema(1));
     const first = page.locator('.qrow[data-i="0"]');
     const second = page.locator('.qrow[data-i="1"]');
@@ -467,35 +451,28 @@ test.describe('per-row check state', () => {
 
     await first.click();
 
-    // The first row is checked before the second row is ever clicked.
     await expect(first).toHaveClass(/done/);
     await expect(first).toHaveAttribute('aria-checked', 'true');
     await expect(second).not.toHaveClass(/done/);
     await expect(second).toHaveAttribute('aria-checked', 'false');
 
-    // The engine caps this stat at one completion, so the second click is a no-op.
     await second.click();
-    await expect(second).not.toHaveClass(/done/);
-    await expect(second).toHaveAttribute('aria-checked', 'false');
+    await expect(second).toHaveClass(/done/);
+    await expect(second).toHaveAttribute('aria-checked', 'true');
     expect(await todayCompletions(page, 't-str')).toBe(1);
-    expect(await todayCompletions(page, 't-str-2')).toBe(0);
+    expect(await todayCompletions(page, 't-str-2')).toBe(1);
   });
 
-  test('checks only the clicked row in a two-row penalised stat (required 2)', async ({
-    browser,
-  }) => {
+  test('treats a legacy required=2 stat as independent rows too', async ({ browser }) => {
     const page = await openSeeded(browser, twoRowSchema(2));
     const first = page.locator('.qrow[data-i="0"]');
     const second = page.locator('.qrow[data-i="1"]');
 
     await first.click();
-
     await expect(first).toHaveClass(/done/);
     await expect(first).toHaveAttribute('aria-checked', 'true');
     await expect(second).not.toHaveClass(/done/);
-    await expect(second).toHaveAttribute('aria-checked', 'false');
 
-    // Still one completion short, so the second row is accepted and checks itself.
     await second.click();
     await expect(second).toHaveClass(/done/);
     await expect(second).toHaveAttribute('aria-checked', 'true');

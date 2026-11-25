@@ -44,10 +44,9 @@ export const FIXED_NOW = '2026-10-15T09:00:00+07:00';
 export const FIXED_TODAY: LocalDate = '2026-10-15';
 const FIXED_WEEK_START = weekStart(FIXED_TODAY);
 
-/** Rank E in the PRD rank table: cap 15, multiplier 0.5, penalty 5. */
+/** Rank E in the PRD rank table: cap 15, multiplier 0.5. */
 const E_CAP = 15;
 const E_MULT = 0.5;
-const E_PENALTY = 5;
 
 const pointsFor = (nominal: number): number => Math.ceil(Math.min(nominal, E_CAP) * E_MULT);
 
@@ -218,7 +217,7 @@ function heatWindowWeekStart(): LocalDate {
 
 function dayNet(satisfied: number): number {
   const missed = STATS.length - satisfied;
-  return satisfied * pointsFor(5) - missed * E_PENALTY;
+  return (satisfied - missed) * pointsFor(5);
 }
 
 /** Back-solves the Lifetime XP at the start of the heat window from the end value. */
@@ -335,7 +334,7 @@ function buildToday(): { schema: StorageSchema; heatLevels: (number | null)[] } 
   const openDay: DailyQuestDay = {
     date: FIXED_TODAY,
     selectedTaskIdPerStat: { INT: 't-int' },
-    requiredCompletions: required({ STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 2 }),
+    requiredCompletions: required({ STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 1 }),
     actualCompletions: actual,
     netPointsChange: 9,
     freezeUsed: false,
@@ -353,7 +352,7 @@ function buildToday(): { schema: StorageSchema; heatLevels: (number | null)[] } 
     currentStreak: heat.streakState.currentStreak,
     freezesUsedThisWeek: heat.streakState.freezesUsedThisWeek,
     lastFreezeWeekReset: heat.streakState.lastFreezeWeekReset,
-    penaltyStats: ['SOC'],
+    penaltyStats: [],
     equippedTitle: 'first-reward',
     unlockedTitles: ['first-reward'],
     totalCompletions: heat.totalCompletions + 3,
@@ -385,7 +384,6 @@ interface TodayStateQuest {
   readonly stat: Stat;
   readonly name: string;
   readonly nominal: number | null;
-  readonly need: number;
   readonly done: number;
   readonly tiers:
     | readonly {
@@ -410,7 +408,6 @@ interface TodayStateDump {
   readonly blocked: string | null;
   readonly emptyTitle: string | null;
   readonly penaltyTitle: string | null;
-  readonly message: string | null;
   readonly overlay: {
     readonly role: string | null;
     readonly label: string | null;

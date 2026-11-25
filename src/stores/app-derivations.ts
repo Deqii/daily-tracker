@@ -165,11 +165,6 @@ function toQuestGroups(state: AppState): QuestStatGroup[] {
   return groups;
 }
 
-/** Temporary bridge until the Today UI drops the legacy penalty flag (issue #184). */
-function toPenaltyStats(_state: AppState): Stat[] {
-  return [];
-}
-
 export const derivations = {
   level: (state: AppState): number => levelOf(state.userState.lifetimeXP),
   rank: (state: AppState): Rank => state.userState.rank,
@@ -187,7 +182,6 @@ export const derivations = {
       getRankConfig(state.userState.rank).freezesPerWeek - state.userState.freezesUsedThisWeek
     ),
   questRows: toQuestGroups,
-  penaltyStats: toPenaltyStats,
   rewardPreview: (state: AppState): RewardPreviewRow[] =>
     selectRewardPreview(state.rewards, state.userState.wallet),
 };

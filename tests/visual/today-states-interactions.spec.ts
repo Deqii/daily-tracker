@@ -134,7 +134,6 @@ test.describe('overlays and notices', () => {
     await expect(details).toContainText('Freezes per week 1');
     await expect(details).toContainText('Max points per task 25');
     await expect(details).toContainText('Multiplier ×0.7');
-    await expect(details).toContainText('Penalty per missed stat −8');
   });
 
   test('dismisses the rank-down notice through the seen flag', async ({ browser }) => {
@@ -167,33 +166,37 @@ test.describe('overlays and notices', () => {
     await expect(panel).toHaveAttribute('aria-modal', 'true');
     await expect(page.locator('#pen-title')).toHaveText('Penalty applied');
     await expect(page.locator('#pen-sub')).toHaveText(
-      'Missed quests were closed and the penalty was deducted.'
+      'Quest rows you skipped were closed and their points were deducted.'
     );
 
-    await expect(days).toHaveCount(2);
-    await expect(days.first().locator('h3')).toHaveText('Nov 2 Rank E');
-    await expect(days.first().locator('.pen-miss')).toContainText('Intellect 0 / 1');
-    await expect(days.first().locator('.pen-miss')).toContainText('Social 0 / 1');
-    await expect(days.first().locator('.pen-ded')).toHaveText(
-      'Penalty −10 · deducted −10 XP · −10 coins'
-    );
-    await expect(days.nth(1).locator('.pen-ded')).toHaveText(
-      'Penalty −10 · deducted −10 XP · −6 coins'
-    );
-    await expect(days.nth(1).locator('.pen-note')).toHaveText(
+    await expect(days).toHaveCount(3);
+
+    const latest = page.locator('#pen-latest .pen-day');
+
+    await expect(latest.locator('h3')).toHaveText('Nov 4 Rank E');
+    await expect(latest.locator('.pen-miss')).toContainText('Squat 15x2 set');
+    await expect(latest.locator('.pen-miss')).toContainText('Ibadah');
+    await expect(latest.locator('.pen-miss')).toContainText('−5');
+    await expect(latest.locator('.pen-chips')).toContainText('STR −5');
+    await expect(latest.locator('.pen-chips')).toContainText('DISC −3');
+    await expect(latest.locator('.pen-ded')).toHaveText('Lifetime XP −8 · Wallet −3');
+    await expect(latest.locator('.pen-note')).toHaveText(
       'Balances cannot go below 0, so less was deducted than the penalty.'
     );
 
-    await expect(page.locator('.pen-totals')).toContainText('Lifetime XP 32 → 32');
-    await expect(page.locator('.pen-totals')).toContainText('Wallet 0 → 0');
-    await expect(page.locator('#pen-next')).toHaveText(
-      'Today: Intellect and Social need 2 completions each. The same task can be completed twice.'
-    );
+    await expect(page.locator('#pen-toggle')).toContainText('2 earlier days · −9 XP · −9 coins');
+    await expect(page.locator('.pen-totals')).toContainText('Lifetime XP 80 → 63');
+    await expect(page.locator('.pen-totals')).toContainText('Wallet 12 → 0');
+    await expect(page.locator('.pen-totals')).toContainText('Strength 14 → 9');
+    await expect(page.locator('.pen-totals')).toContainText('Social 6 → 3');
 
     const close = page.locator('#pen-continue');
+
     await expect(close).toHaveText('Continue');
     await expect(close).toBeFocused();
 
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#pen-toggle')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(close).toBeFocused();
 

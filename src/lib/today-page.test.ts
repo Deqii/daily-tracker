@@ -174,13 +174,11 @@ describe('copy', () => {
     expect(freezesRemainingText(2)).toBe('2 freezes left this week');
   });
 
-  it('picks the system message from the engine state, not from a flag', () => {
-    expect(systemMessage(5, false)).toBe('All stats completed. Daily quest done.');
-    expect(systemMessage(4, true)).toBe('Penalty cleared. Finish the remaining stats.');
-    expect(systemMessage(3, false)).toBe('Complete at least 1 task in every stat today.');
-
-    // Every stat done wins over a cleared penalty zone.
-    expect(systemMessage(5, true)).toBe('All stats completed. Daily quest done.');
+  it('picks the system message from the row counts', () => {
+    expect(systemMessage(5, 5)).toBe('All quest rows completed. Daily quest done.');
+    expect(systemMessage(3, 5)).toBe('Complete every quest row today.');
+    expect(systemMessage(0, 0)).toBe('Complete every quest row today.');
+    expect(systemMessage(0, 2)).toBe('Complete every quest row today.');
   });
 });
 

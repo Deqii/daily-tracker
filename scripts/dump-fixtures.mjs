@@ -182,15 +182,13 @@ export async function buildTodayStates(page) {
           stat: q.s,
           name: q.n,
           nominal: q.nom ?? null,
-          need: q.need,
           done: q.done,
           tiers: q.tiers?.map((t) => ({ name: t.n, description: t.d, nominal: t.nom })) ?? null,
         })),
         qCount: text('#qCount'),
         blocked: text('.blocked'),
         emptyTitle: text('.empty h2'),
-        penaltyTitle: text('#penTitle'),
-        message: text('#qMsg'),
+        penaltyTitle: text('#pen-title'),
         overlay:
           overlay === null
             ? null

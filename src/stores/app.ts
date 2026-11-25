@@ -83,7 +83,6 @@ export interface AppStore extends Readable<AppState> {
   readonly streak: Readable<number>;
   readonly freezesLeft: Readable<number>;
   readonly questRows: Readable<QuestStatGroup[]>;
-  readonly penaltyStats: Readable<Stat[]>;
   readonly penaltyNotice: Readable<PenaltyNotice | null>;
   acknowledgePenaltyNotice(): void;
   readonly rewardPreview: Readable<RewardPreviewRow[]>;
@@ -241,7 +240,6 @@ export function createAppStore(deps: AppDeps = {}): AppStore {
     acknowledgePenaltyNotice: rolloverController.acknowledge,
     questRows: derived(base, derivations.questRows),
     rewardPreview: derived(base, derivations.rewardPreview),
-    penaltyStats: derived(base, derivations.penaltyStats),
     completeTask(taskId, variantTier) {
       const result = engineCompleteTask(current, { taskId, variantTier }, now(), newId);
 
