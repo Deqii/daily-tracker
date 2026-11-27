@@ -678,7 +678,7 @@
         "role": null,
         "label": null,
         "big": null,
-        "text": "Quest rows you skipped were closed and their points were deducted.",
+        "text": "Skipped quest rows were closed and deducted.",
         "details": [
           [
             "Lifetime XP",
@@ -686,7 +686,7 @@
           ],
           [
             "Wallet",
-            "12 → 0"
+            "9 → 0"
           ],
           [
             "Strength",
@@ -797,14 +797,14 @@
               }
             ],
             "xpDeducted": 8,
-            "walletDeducted": 3,
+            "walletDeducted": 0,
             "nominalDeduction": 8,
             "freezeUsed": false
           }
         ],
         "balancesBefore": {
           "xp": 80,
-          "wallet": 12
+          "wallet": 9
         },
         "balancesAfter": {
           "xp": 63,

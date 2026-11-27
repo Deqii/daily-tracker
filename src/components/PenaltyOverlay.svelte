@@ -2,6 +2,7 @@
   import { onDestroy, tick } from 'svelte';
   import type { PenaltyNotice, PenaltyNoticeDay } from '../lib/penalty-notice';
   import { trapTab } from '../lib/focus';
+  import { deductionLine, earlierSummaryLabel } from '../lib/penalty-overlay-lines';
   import { motionIsReduced, tween } from '../lib/tween';
   import { STATS, type Stat } from '../lib/types';
   import { app } from '../stores/app';
@@ -46,19 +47,7 @@
   let latest = $derived(visibleDays[visibleDays.length - 1]);
   let earlier = $derived(visibleDays.slice(0, -1));
 
-  let earlierTotals = $derived(
-    earlier.reduce(
-      (sum, day) => ({
-        xp: sum.xp + day.xpDeducted,
-        wallet: sum.wallet + day.walletDeducted,
-      }),
-      { xp: 0, wallet: 0 }
-    )
-  );
-
-  let earlierLabel = $derived(
-    `${earlier.length} earlier day${earlier.length === 1 ? '' : 's'} · −${earlierTotals.xp} XP · −${earlierTotals.wallet} coins`
-  );
+  let earlierLabel = $derived(earlierSummaryLabel(earlier));
 
   let changedStats = $derived.by(() => {
     const current = shown;
@@ -213,7 +202,9 @@
         >
       {/each}
     </div>
-    <p class="pen-ded">Lifetime XP −{day.xpDeducted} · Wallet −{day.walletDeducted}</p>
+    {#if deductionLine(day) !== ''}
+      <p class="pen-ded">{deductionLine(day)}</p>
+    {/if}
     {#if isFloored(day)}
       <p class="pen-note">Balances cannot go below 0, so less was deducted than the penalty.</p>
     {/if}
@@ -237,9 +228,7 @@
   >
     <div class="pen-head">
       <h2 id="pen-title">Penalty applied</h2>
-      <p class="pen-sub" id="pen-sub">
-        Quest rows you skipped were closed and their points were deducted.
-      </p>
+      <p class="pen-sub" id="pen-sub">Skipped quest rows were closed and deducted.</p>
     </div>
     <div class="pen-body" id="pen-body" bind:this={body}>
       <div id="pen-latest">
