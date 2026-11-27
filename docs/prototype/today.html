@@ -186,7 +186,7 @@ h2{font:600 17px var(--font-display);letter-spacing:.02em}
 .ovp.pen::before{animation:none;--arm:var(--a0);filter:none} /* no brk-breathe here */
 .pen-head{flex:none;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 .pen-head h2{font-size:18px}
-.pen-sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.pen-sub{margin:6px 0 0;font-size:13px;line-height:20px;color:var(--muted)}
 .pen-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 20px;overscroll-behavior:contain}
 .pen-foot{flex:none;padding:12px 20px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
 .pen-day{padding:14px 0;border-top:1px solid var(--line)}
@@ -266,7 +266,7 @@ html[data-motion="off"] .ov.closing, html[data-motion="off"] .ovp.closing { anim
   <div class="panel ovp pen" role="dialog" aria-modal="true" aria-labelledby="pen-title" aria-describedby="pen-sub">
     <div class="pen-head">
       <h2 id="pen-title">Penalty applied</h2>
-      <p class="pen-sub" id="pen-sub">Quest rows you skipped were closed and their points were deducted.</p>
+      <p class="pen-sub" id="pen-sub">Skipped quest rows were closed and deducted.</p>
     </div>
     <div class="pen-body" id="pen-body">
       <div id="pen-latest"></div>
@@ -399,7 +399,8 @@ $('frz').textContent=FREEZES>1?`${FREEZES} freezes left this week`:FREEZES===1?'
 /* Fixture: three closed days, a freeze day, a Wallet floor, no level or rank change.
 Each missed row's points follow ceil(min(nominal, cap) x multiplier) for Rank E
 (multiplier 0.5): nominal 5 -> 3, nominal 10 -> 5. Deductions are applied in day
-order with each pool floored separately at 0.
+order with each pool floored separately at 0. Wallet starts at 9, so it reaches 0
+on the middle day and the latest day deducts nothing from it.
 Expose it the same way the other states expose theirs (scripts/dump-fixtures.mjs reads it). */
 const PENALTY_NOTICE = {
   version: 2,
@@ -443,12 +444,12 @@ const PENALTY_NOTICE = {
         { stat: 'DISC', deducted: 3 },
       ],
       xpDeducted: 8,
-      walletDeducted: 3,
+      walletDeducted: 0,
       nominalDeduction: 8,
       freezeUsed: false,
     },
   ],
-  balancesBefore: { xp: 80, wallet: 12 },
+  balancesBefore: { xp: 80, wallet: 9 },
   balancesAfter: { xp: 63, wallet: 0 },
   statXPBefore: { STR: 14, VIT: 11, INT: 8, DISC: 12, SOC: 6 },
   statXPAfter: { STR: 9, VIT: 8, INT: 5, DISC: 9, SOC: 3 },
@@ -489,12 +490,18 @@ function penDay(d) {
     )
     .join('');
   const floored = d.xpDeducted < d.nominalDeduction || d.walletDeducted < d.nominalDeduction;
+  const deducted = [
+    d.xpDeducted > 0 ? `Lifetime XP −${d.xpDeducted}` : '',
+    d.walletDeducted > 0 ? `Wallet −${d.walletDeducted}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return `<section class="pen-day">
       <h3>${fmtDay(d.date)} <span>Rank ${d.rankAtStart}</span></h3>
       <ul class="pen-miss">${names}</ul>
       <div class="pen-chips">${chips}</div>
-      <p class="pen-ded">Lifetime XP −${d.xpDeducted} · Wallet −${d.walletDeducted}</p>
+      ${deducted ? `<p class="pen-ded">${deducted}</p>` : ''}
       ${floored ? '<p class="pen-note">Balances cannot go below 0, so less was deducted than the penalty.</p>' : ''}
       ${d.freezeUsed ? '<p class="pen-note">Freeze used. The streak was protected; the full penalty was still deducted.</p>' : ''}
     </section>`;
@@ -503,7 +510,9 @@ function penDay(d) {
 function openPenalty(n) {
   if (!n || n.version !== 2) return;
 
-  const days = n.days.filter((d) => d.xpDeducted > 0 || d.walletDeducted > 0);
+  const days = n.days.filter(
+    (d) => d.xpDeducted > 0 || d.walletDeducted > 0 || d.statXPDeducted.length > 0
+  );
 
   if (days.length === 0) return;
 
@@ -525,8 +534,16 @@ function openPenalty(n) {
   if (earlier.length > 0) {
     const xp = earlier.reduce((sum, d) => sum + d.xpDeducted, 0);
     const wallet = earlier.reduce((sum, d) => sum + d.walletDeducted, 0);
+    const statXP = earlier.reduce(
+      (sum, d) => sum + d.statXPDeducted.reduce((inner, s) => inner + s.deducted, 0),
+      0
+    );
+    const parts = [
+      xp > 0 ? `−${xp} XP` : '',
+      wallet > 0 ? `−${wallet} coins` : '',
+    ].filter(Boolean);
     document.getElementById('pen-older-label').textContent =
-      `${earlier.length} earlier day${earlier.length === 1 ? '' : 's'} · −${xp} XP · −${wallet} coins`;
+      `${earlier.length} earlier day${earlier.length === 1 ? '' : 's'} · ${parts.length > 0 ? parts.join(' · ') : `−${statXP} stat XP`}`;
   }
 
   const row = (label, b, a, id) =>
