@@ -8,7 +8,6 @@ export interface RankReferenceRow {
   readonly freezesPerWeek: number;
   readonly maxPointsPerTask: string;
   readonly multiplier: string;
-  readonly penalty: number;
 }
 
 /**
@@ -42,6 +41,5 @@ export function rankReferenceRows(): RankReferenceRow[] {
     freezesPerWeek: config.freezesPerWeek,
     maxPointsPerTask: rankMaxPoints(config.maxPointsPerTask),
     multiplier: rankMultiplier(config.xpMultiplier),
-    penalty: config.penalty,
   }));
 }

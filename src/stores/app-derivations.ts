@@ -1,6 +1,6 @@
 import { passesBalanceGate } from '../engine/balance';
 import { isQuestRow } from '../engine/daily';
-import { hasAnyCompletion, penalizedStats } from '../engine/day';
+import { hasAnyCompletion } from '../engine/day';
 import { level as levelOf, xpForLevel } from '../engine/level';
 import { pointsAwarded } from '../engine/points';
 import { getRankConfig, rank as levelRankOf, resolveRank } from '../engine/rank';
@@ -165,16 +165,6 @@ function toQuestGroups(state: AppState): QuestStatGroup[] {
   return groups;
 }
 
-function toPenaltyStats(state: AppState): Stat[] {
-  const openDay = openDayOf(state);
-
-  if (openDay === undefined) {
-    return [];
-  }
-
-  return penalizedStats(openDay.requiredCompletions);
-}
-
 export const derivations = {
   level: (state: AppState): number => levelOf(state.userState.lifetimeXP),
   rank: (state: AppState): Rank => state.userState.rank,
@@ -192,7 +182,6 @@ export const derivations = {
       getRankConfig(state.userState.rank).freezesPerWeek - state.userState.freezesUsedThisWeek
     ),
   questRows: toQuestGroups,
-  penaltyStats: toPenaltyStats,
   rewardPreview: (state: AppState): RewardPreviewRow[] =>
     selectRewardPreview(state.rewards, state.userState.wallet),
 };

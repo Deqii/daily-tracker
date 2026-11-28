@@ -23,7 +23,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -31,7 +30,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -39,7 +37,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -47,7 +44,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -55,7 +51,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -63,8 +58,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -90,7 +84,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -98,7 +91,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -106,7 +98,6 @@
           "stat": "INT",
           "name": "Belajar coding",
           "nominal": null,
-          "need": 1,
           "done": 0,
           "tiers": [
             {
@@ -130,7 +121,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -138,7 +128,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -146,8 +135,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -173,7 +161,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -181,7 +168,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -189,7 +175,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -197,7 +182,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -205,7 +189,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -213,8 +196,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -240,7 +222,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -248,7 +229,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -256,7 +236,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -264,7 +243,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -272,7 +250,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -280,8 +257,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -307,7 +283,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -315,7 +290,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -323,7 +297,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -331,7 +304,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -339,7 +311,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -347,8 +318,7 @@
       "qCount": "3/5",
       "blocked": "Rank-up blocked: raise Soc to 36 xp (now 7)",
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -374,7 +344,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -382,7 +351,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -390,7 +358,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -398,7 +365,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -406,7 +372,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -414,8 +379,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -440,8 +404,7 @@
       "qCount": "",
       "blocked": null,
       "emptyTitle": "No tasks yet",
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -467,7 +430,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -475,7 +437,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -483,7 +444,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -491,7 +451,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -499,7 +458,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -507,8 +465,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": {
         "role": "dialog",
         "label": "Level up",
@@ -540,7 +497,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -548,7 +504,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -556,7 +511,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -564,7 +518,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -572,7 +525,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -580,8 +532,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": {
         "role": "dialog",
         "label": "Rank up",
@@ -599,10 +550,6 @@
           [
             "Multiplier",
             "×0.7"
-          ],
-          [
-            "Penalty per missed stat",
-            "−8"
           ]
         ]
       },
@@ -630,7 +577,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -638,7 +584,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -646,7 +591,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -654,7 +598,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -662,7 +605,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -670,8 +612,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": "Rank dropped to EDismiss",
       "penaltyNotice": null,
@@ -697,7 +638,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -705,7 +645,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -713,7 +652,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -721,7 +659,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -729,7 +666,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -737,86 +673,161 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": {
         "role": null,
         "label": null,
         "big": null,
-        "text": "Missed quests were closed and the penalty was deducted.",
+        "text": "Skipped quest rows were closed and deducted.",
         "details": [
           [
             "Lifetime XP",
-            "32 → 32"
+            "80 → 63"
           ],
           [
             "Wallet",
-            "0 → 0"
+            "9 → 0"
+          ],
+          [
+            "Strength",
+            "14 → 9"
+          ],
+          [
+            "Vitality",
+            "11 → 8"
+          ],
+          [
+            "Intellect",
+            "8 → 5"
+          ],
+          [
+            "Discipline",
+            "12 → 9"
+          ],
+          [
+            "Social",
+            "6 → 3"
           ]
         ]
       },
       "notice": null,
       "penaltyNotice": {
-        "version": 1,
+        "version": 2,
         "forDate": "2026-11-04",
         "days": [
           {
             "date": "2026-11-02",
             "rankAtStart": "E",
-            "nominalDeduction": 10,
-            "xpDeducted": 10,
-            "walletDeducted": 10,
-            "freezeUsed": false,
             "missed": [
               {
+                "taskId": "task-baca-10-halaman",
+                "taskName": "Baca 10 halaman",
                 "stat": "INT",
-                "actual": 0,
-                "required": 1
+                "points": 3
+              },
+              {
+                "taskId": "task-chat-1-teman",
+                "taskName": "Chat 1 teman",
+                "stat": "SOC",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "INT",
+                "deducted": 3
               },
               {
                 "stat": "SOC",
-                "actual": 0,
-                "required": 1
+                "deducted": 3
               }
-            ]
+            ],
+            "xpDeducted": 6,
+            "walletDeducted": 6,
+            "nominalDeduction": 6,
+            "freezeUsed": false
           },
           {
             "date": "2026-11-03",
             "rankAtStart": "E",
-            "nominalDeduction": 10,
-            "xpDeducted": 10,
-            "walletDeducted": 6,
-            "freezeUsed": false,
             "missed": [
               {
-                "stat": "INT",
-                "actual": 0,
-                "required": 2
+                "taskId": "task-minum-air-2l",
+                "taskName": "Minum air 2L",
+                "stat": "VIT",
+                "points": 3
+              }
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "VIT",
+                "deducted": 3
+              }
+            ],
+            "xpDeducted": 3,
+            "walletDeducted": 3,
+            "nominalDeduction": 3,
+            "freezeUsed": true
+          },
+          {
+            "date": "2026-11-04",
+            "rankAtStart": "E",
+            "missed": [
+              {
+                "taskId": "task-squat-15x2-set",
+                "taskName": "Squat 15x2 set",
+                "stat": "STR",
+                "points": 5
               },
               {
-                "stat": "SOC",
-                "actual": 1,
-                "required": 2
+                "taskId": "task-ibadah",
+                "taskName": "Ibadah",
+                "stat": "DISC",
+                "points": 3
               }
-            ]
+            ],
+            "statXPDeducted": [
+              {
+                "stat": "STR",
+                "deducted": 5
+              },
+              {
+                "stat": "DISC",
+                "deducted": 3
+              }
+            ],
+            "xpDeducted": 8,
+            "walletDeducted": 0,
+            "nominalDeduction": 8,
+            "freezeUsed": false
           }
         ],
         "balancesBefore": {
-          "xp": 52,
-          "wallet": 16
+          "xp": 80,
+          "wallet": 9
         },
         "balancesAfter": {
-          "xp": 32,
+          "xp": 63,
           "wallet": 0
         },
-        "levelBefore": 2,
-        "levelAfter": 2,
+        "statXPBefore": {
+          "STR": 14,
+          "VIT": 11,
+          "INT": 8,
+          "DISC": 12,
+          "SOC": 6
+        },
+        "statXPAfter": {
+          "STR": 9,
+          "VIT": 8,
+          "INT": 5,
+          "DISC": 9,
+          "SOC": 3
+        },
+        "levelBefore": 3,
+        "levelAfter": 3,
         "rankBefore": "E",
         "rankAfter": "E",
-        "penaltyStats": [
-          "INT",
-          "SOC"
-        ],
         "rankDowns": []
       },
       "banner": null
@@ -841,7 +852,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -849,7 +859,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -857,7 +866,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -865,7 +873,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -873,7 +880,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -881,8 +887,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,
@@ -912,7 +917,6 @@
           "stat": "STR",
           "name": "Squat 15x2 set",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -920,7 +924,6 @@
           "stat": "VIT",
           "name": "Minum air 2L",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -928,7 +931,6 @@
           "stat": "INT",
           "name": "Baca 10 halaman",
           "nominal": 5,
-          "need": 1,
           "done": 0,
           "tiers": null
         },
@@ -936,7 +938,6 @@
           "stat": "DISC",
           "name": "Ibadah",
           "nominal": 5,
-          "need": 1,
           "done": 1,
           "tiers": null
         },
@@ -944,7 +945,6 @@
           "stat": "SOC",
           "name": "Chat 1 teman",
           "nominal": 5,
-          "need": 2,
           "done": 0,
           "tiers": null
         }
@@ -952,8 +952,7 @@
       "qCount": "3/5",
       "blocked": null,
       "emptyTitle": null,
-      "penaltyTitle": "Penalty active",
-      "message": null,
+      "penaltyTitle": "Penalty applied",
       "overlay": null,
       "notice": null,
       "penaltyNotice": null,

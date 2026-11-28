@@ -24,14 +24,14 @@ export interface CompleteTaskValue {
 export type CompleteTaskResult = Result<CompleteTaskValue, CompleteTaskError>;
 
 /**
- * Completes a quest row for the open day (PRD §7.7, decisions D10, D11). Validates that the open day
- * exists and that the task is one of its rows, resolves the tier (`null` for a single-tier task),
- * and rejects a row already at `requiredCompletions`. Awards `pointsAwarded` (capped, PRD §7.1) to
- * Lifetime XP, Wallet, and the stat's `statXP`; appends a `Completion` snapshot; and bumps the open
- * day's counters and net points. Recomputes Level and the effective rank, emitting one `levelUp`
- * event even when several levels are crossed and a `rankUp` event when the rank rises. Newly
- * unlocked titles are stored against the displayed streak. Every failure is a result, and the input
- * state is never mutated.
+ * Completes a quest row for the open day (PRD §7.7, decisions D10, D11, D26). Validates that the
+ * open day exists and that the task is one of its rows, resolves the tier (`null` for a single-tier
+ * task), and rejects a task already completed that day, so each row can be completed once per day.
+ * Awards `pointsAwarded` (capped, PRD §7.1) to Lifetime XP, Wallet, and the stat's `statXP`; appends
+ * a `Completion` snapshot; and bumps the open day's counters and net points. Recomputes Level and the
+ * effective rank, emitting one `levelUp` event even when several levels are crossed and a `rankUp`
+ * event when the rank rises. Newly unlocked titles are stored against the displayed streak. Every
+ * failure is a result, and the input state is never mutated.
  */
 export function completeTask(
   state: AppState,
@@ -66,7 +66,11 @@ export function completeTask(
 
   const stat = task.stat;
 
-  if (openDay.actualCompletions[stat] >= openDay.requiredCompletions[stat]) {
+  const alreadyDone = state.completions.some(
+    (completion) => completion.localDate === openDay.date && completion.taskId === task.id
+  );
+
+  if (alreadyDone) {
     return { ok: false, error: 'ROW_LIMIT_REACHED' };
   }
 

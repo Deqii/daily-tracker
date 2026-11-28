@@ -275,11 +275,11 @@ prototype and to the app - same selector, same click point, same wait - and then
 runs the same two diffs as `fidelity.spec.ts`: full-page pixels first, then the
 computed-style walk. Three scenarios at 1280x800 in both themes, six tests:
 
-| Scenario                   | Selector                    | What it moves                                  |
-| -------------------------- | --------------------------- | ---------------------------------------------- |
-| complete "Baca 10 halaman" | `.qrow[data-i="2"]`         | XP, wallet, radar, INT chip, row state, toast  |
-| complete "Chat 1 teman" x2 | `.qrow[data-i="4"]`         | the 2x counter, the cleared penalty zone, copy |
-| buy "Main game 2 jam"      | `.rewards .rw` first `.btn` | wallet, the teaser, the toast                  |
+| Scenario                   | Selector                    | What it moves                                 |
+| -------------------------- | --------------------------- | --------------------------------------------- |
+| complete "Baca 10 halaman" | `.qrow[data-i="2"]`         | XP, wallet, radar, INT chip, row state, toast |
+| complete "Chat 1 teman"    | `.qrow[data-i="4"]`         | row state, the row counter, the done message  |
+| buy "Main game 2 jam"      | `.rewards .rw` first `.btn` | wallet, the teaser, the toast                 |
 
 Two details the ordering depends on:
 
@@ -309,7 +309,7 @@ return, engine-derived blocked/freeze lines, title/empty state, overlay focus an
 Escape, rank-down dismissal, both banners, reduced motion).
 
 Supported states: `tiers`, `freeze0`, `blocked`, `notitle`, `empty`, `levelup`,
-`rankup`, `rankdown`, `storage`, `recovery`. `freeze2` is intentionally absent:
+`rankup`, `rankdown`, `penalty`, `storage`, `recovery`. `freeze2` is intentionally absent:
 Rank E allows one freeze per week, so the engine cannot produce the prototype's
 two-freeze page without changing the rank. It is recorded in
 `docs/prototype/DEVIATIONS.md` (Q10) and reported in the PR rather than faked.
@@ -461,7 +461,7 @@ diff that reads like a styling problem and is not one.
 Notes on the data:
 
 - The History snapshot is the prototype's own simulation, which ignores the
-  balance gate, freezes and 2x requirements. It is replayed verbatim; do not
+  balance gate and freezes. It is replayed verbatim; do not
   regenerate it with the engine.
 - Each page has its own fixture, and the prototypes' demo data is not
   self-consistent across pages (`today.html` shows 'Minum air 2L' worth 5 pts

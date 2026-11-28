@@ -11,9 +11,9 @@ export function hasAnyCompletion(actual: Readonly<Record<Stat, number>>): boolea
   return STATS.some((stat) => actual[stat] > 0);
 }
 
-/** Stats with a requirement of 2, i.e. the stats still carrying a penalty flag. */
-export function penalizedStats(required: Readonly<Record<Stat, number>>): Stat[] {
-  return STATS.filter((stat) => required[stat] === 2);
+/** Stats with a positive requirement, in fixed order. */
+export function requiredStats(required: Readonly<Record<Stat, number>>): Stat[] {
+  return STATS.filter((stat) => required[stat] > 0);
 }
 
 /**

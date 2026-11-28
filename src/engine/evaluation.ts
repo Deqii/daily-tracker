@@ -1,26 +1,18 @@
-import type { Rank, Stat } from '../lib/types';
+import type { Stat } from '../lib/types';
 import { STATS } from '../lib/types';
+import type { StatXP } from './balance';
 import { zeroCounts } from './day';
-import { getRankConfig } from './rank';
+import type { DayRow } from './row-penalty';
 
 /**
- * The required completion count per stat for a day: 0 for a stat that is not quest-active, 2 for a
- * penalized quest-active stat, otherwise 1 (PRD §7.4). A penalized stat that is no longer
- * quest-active is not required, so it gets 0. Always returns all five stats.
+ * The required completion count per stat for a day: 0 for a stat that is not quest-active, otherwise
+ * 1 (PRD §7.4; D26 removed the 2x requirement). Always returns all five stats.
  */
-export function buildRequired(
-  questStats: readonly Stat[],
-  penaltyStats: readonly Stat[]
-): Record<Stat, number> {
+export function buildRequired(questStats: readonly Stat[]): Record<Stat, number> {
   const questActive = new Set(questStats);
-  const penalized = new Set(penaltyStats);
 
   return STATS.reduce<Record<Stat, number>>((required, stat) => {
-    if (!questActive.has(stat)) {
-      required[stat] = 0;
-    } else {
-      required[stat] = penalized.has(stat) ? 2 : 1;
-    }
+    required[stat] = questActive.has(stat) ? 1 : 0;
 
     return required;
   }, zeroCounts());
@@ -32,9 +24,9 @@ export interface DayEvaluation {
 }
 
 /**
- * Splits the day's quest-active stats into missed and satisfied (PRD §7.4). Only stats with
- * `required > 0` are considered, and a stat is missed when `actual < required`. Both lists follow
- * the fixed stat order STR, VIT, INT, DISC, SOC.
+ * Splits the day's quest-active stats into missed and satisfied. Only stats with `required > 0` are
+ * considered, and a stat is missed when `actual < required`. Both lists follow the fixed stat order
+ * STR, VIT, INT, DISC, SOC. Kept for the stat-level history view; the penalty itself is per row.
  */
 export function evaluateDay(
   required: Readonly<Record<Stat, number>>,
@@ -58,59 +50,65 @@ export function evaluateDay(
   return { missed, satisfied };
 }
 
-/**
- * The penalty flags carried into the next day (PRD §7.4): a stat stays or becomes flagged when it
- * is missed, is un-flagged when it meets its requirement (landed in `satisfied`), and is always
- * cleared once it is no longer quest-active. Each stat appears at most once, so a required value can
- * never exceed 2 no matter how many consecutive days the stat is missed. The result follows the
- * fixed stat order.
- */
-export function nextPenaltyStats(
-  prev: readonly Stat[],
-  missed: readonly Stat[],
-  satisfied: readonly Stat[],
-  questStats: readonly Stat[]
-): Stat[] {
-  const questActive = new Set(questStats);
-  const satisfiedSet = new Set(satisfied);
-  const flagged = new Set(prev);
-
-  for (const stat of missed) {
-    flagged.add(stat);
-  }
-
-  return STATS.filter(
-    (stat) => questActive.has(stat) && flagged.has(stat) && !satisfiedSet.has(stat)
-  );
-}
-
 export interface PenaltyState {
   readonly lifetimeXP: number;
   readonly wallet: number;
+  readonly statXP: Readonly<StatXP>;
 }
 
-export interface PenaltyResult {
-  lifetimeXP: number;
-  wallet: number;
-  xpDeducted: number;
-  walletDeducted: number;
+export interface StatDeduction {
+  readonly stat: Stat;
+  readonly deducted: number;
+}
+
+export interface RowPenaltyResult {
+  readonly lifetimeXP: number;
+  readonly wallet: number;
+  readonly statXP: Record<Stat, number>;
+  readonly xpDeducted: number;
+  readonly walletDeducted: number;
+  readonly statXPDeducted: StatDeduction[];
+  readonly nominalDeduction: number;
 }
 
 /**
- * Deducts `penalty(rank) × missedCount` from Lifetime XP and Wallet, each floored at 0
- * (PRD §7.4; decisions D1, D2). `statXP` is not part of the input or output, and the input is
- * never mutated. Reports how much was actually deducted from each, which differs from the nominal
- * total when a balance is below it.
+ * Deducts every missed row's points from the row's stat and from Lifetime XP and Wallet, with each
+ * pool floored separately at 0 (PRD §7.4; D26). Lifetime XP and Wallet share one total; each stat's
+ * `statXP` takes only its own rows. The input is never mutated.
  */
-export function applyPenalty(state: PenaltyState, rank: Rank, missedCount: number): PenaltyResult {
-  const total = getRankConfig(rank).penalty * missedCount;
-  const xpDeducted = Math.min(state.lifetimeXP, total);
-  const walletDeducted = Math.min(state.wallet, total);
+export function applyRowPenalty(
+  state: PenaltyState,
+  missedRows: readonly DayRow[]
+): RowPenaltyResult {
+  const nominalDeduction = missedRows.reduce((sum, row) => sum + row.points, 0);
+  const xpDeducted = Math.min(state.lifetimeXP, nominalDeduction);
+  const walletDeducted = Math.min(state.wallet, nominalDeduction);
+
+  const pointsByStat = zeroCounts();
+
+  for (const row of missedRows) {
+    pointsByStat[row.stat] += row.points;
+  }
+
+  const statXPDeducted: StatDeduction[] = [];
+  const statXP = zeroCounts();
+
+  for (const stat of STATS) {
+    const deducted = Math.min(state.statXP[stat], pointsByStat[stat]);
+    statXP[stat] = state.statXP[stat] - deducted;
+
+    if (deducted > 0) {
+      statXPDeducted.push({ stat, deducted });
+    }
+  }
 
   return {
     lifetimeXP: state.lifetimeXP - xpDeducted,
     wallet: state.wallet - walletDeducted,
+    statXP,
     xpDeducted,
     walletDeducted,
+    statXPDeducted,
+    nominalDeduction,
   };
 }

@@ -66,7 +66,7 @@ main{max-width:1280px;margin:0 auto;padding:28px 32px 48px;display:grid;grid-tem
 .panel,.drawer{position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--glow)}
 .panel{padding:22px}
 @property --arm{syntax:'<length>';inherits:false;initial-value:14px}
-.panel,.penalty,.stat,.rw{position:relative}
+.panel,.stat,.rw{position:relative}
 .panel::before,.drawer::before,.penalty::before,.stat::before,.rw::before{content:"";position:absolute;inset:-1px;pointer-events:none;--k:var(--bc,var(--accent));--a0:14px;--a1:26px;--w:2px;
   background:linear-gradient(var(--k),var(--k)) 0 0/var(--arm) var(--w) no-repeat,linear-gradient(var(--k),var(--k)) 0 0/var(--w) var(--arm) no-repeat,
   linear-gradient(var(--k),var(--k)) 100% 0/var(--arm) var(--w) no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/var(--w) var(--arm) no-repeat,
@@ -75,7 +75,7 @@ main{max-width:1280px;margin:0 auto;padding:28px 32px 48px;display:grid;grid-tem
   animation:brk-in .9s var(--ease) backwards,brk-breathe 2.8s ease-in-out .9s infinite alternate;
   animation-delay:calc(var(--i,0)*var(--stagger) + 300ms),calc(var(--i,0)*var(--stagger) + 1200ms)}
 .stat::before,.rw::before{--a0:7px;--a1:13px;--w:1.5px}
-.stat{--bc:var(--c)}.penalty{--bc:var(--danger)}.penalty.clear{--bc:var(--ok)}
+.stat{--bc:var(--c)}
 @keyframes brk-in{from{--arm:0px;filter:drop-shadow(0 0 10px var(--k))}to{--arm:var(--a0)}}
 @keyframes brk-breathe{from{--arm:var(--a0);filter:drop-shadow(0 0 2px var(--k))}to{--arm:var(--a1);filter:drop-shadow(0 0 7px var(--k))}}
 h2{font:600 17px var(--font-display);letter-spacing:.02em}
@@ -117,11 +117,6 @@ h2{font:600 17px var(--font-display);letter-spacing:.02em}
 .sys small{color:var(--cyan);font-size:12px}.sys p{min-height:24px}
 .caret{display:inline-block;width:7px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.penalty{border:1px solid var(--danger);background:rgba(255,84,104,.07);padding:12px 14px;display:flex;justify-content:space-between;gap:12px;animation:pen 2.4s ease-in-out infinite}
-.penalty.clear{border-color:var(--ok);background:rgba(74,222,154,.07);animation:none}
-.penalty strong{color:var(--danger);font-weight:700}.penalty.clear strong{color:var(--ok)}
-.timer{font:500 20px var(--font-mono);color:var(--danger);text-align:right;line-height:1.1}.timer small{display:block;font:400 11px var(--font-body);color:var(--muted)}
-@keyframes pen{50%{box-shadow:0 0 22px rgba(255,84,104,.35)}}
 @keyframes pulse{50%{box-shadow:0 0 10px var(--cyan)}}
 .qrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--ins);cursor:pointer;transition:background var(--t-fast),transform var(--t-fast)}
 .qrow:hover{background:rgba(61,169,255,.09);transform:translateX(3px)}
@@ -131,8 +126,8 @@ h2{font:600 17px var(--font-display);letter-spacing:.02em}
 .qrow.done .box{background:var(--c);box-shadow:0 0 14px var(--c)}.qrow.done .box svg{stroke-dashoffset:0}
 .qrow.done .nm{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(147,166,194,.5)}
 .nm{flex:1}.nm small{display:block;color:var(--muted);font-size:12px;text-decoration:none}
-.pts{font:500 13px var(--font-mono);color:var(--cyan)}.need{font:500 13px var(--font-mono);color:var(--danger)}
-.qrow.done .need{color:var(--ok)}
+.pts{font:500 13px var(--font-mono);color:var(--cyan);white-space:nowrap;font-variant-numeric:tabular-nums}
+.skip{color:var(--danger);opacity:.9;font-size:12px}
 .float{position:fixed;z-index:20;font:700 18px var(--font-display);color:var(--cyan);text-shadow:0 0 10px var(--blue);pointer-events:none;animation:fl 1s var(--ease) forwards}
 @keyframes fl{to{transform:translateY(-54px);opacity:0}}
 .ring{position:fixed;z-index:19;width:20px;height:20px;border:2px solid var(--c);border-radius:50%;pointer-events:none;animation:rg .6s var(--ease) forwards}
@@ -186,20 +181,37 @@ h2{font:600 17px var(--font-display);letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}#fx,.scan{display:none}}
 [data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 [data-motion=off] #fx,[data-motion=off] .scan{display:none}
-/* Penalty overlay: reuses .ov / .ovp / .obtn */
-.ovp.pen { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; }
-.ovp.pen::before { animation: none; --arm: var(--a0); filter: none; } /* no brk-breathe here */
-.pen-sub { margin: 0 0 12px; opacity: .8; }
-.pen-day { padding: 10px 0; border-top: 1px solid var(--line, rgba(255,255,255,.12)); }
-.pen-day h3 { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 14px; }
-.pen-day h3 span { opacity: .7; font-weight: 400; }
-.pen-miss { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
-.pen-ded { margin: 0; color: var(--danger, #e5484d); }
-.pen-note { margin: 4px 0 0; font-size: 12px; opacity: .75; }
-.pen-totals { margin: 12px 0; display: grid; gap: 6px; }
-.pen-totals div { display: flex; justify-content: space-between; }
-.pen-bal { display: inline-block; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
-.pen-next { margin: 0 0 14px; }
+/* Penalty overlay: reuses .ov / .ovp / .obtn and the .panel frame */
+.ovp.pen{width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);text-align:left;align-items:stretch;gap:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ovp.pen::before{animation:none;--arm:var(--a0);filter:none} /* no brk-breathe here */
+.pen-head{flex:none;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.pen-head h2{font-size:18px}
+.pen-sub{margin:6px 0 0;font-size:13px;line-height:20px;color:var(--muted)}
+.pen-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 20px;overscroll-behavior:contain}
+.pen-foot{flex:none;padding:12px 20px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.pen-day{padding:14px 0;border-top:1px solid var(--line)}
+.pen-day:first-child{border-top:0}
+.pen-day h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:14px}
+.pen-day h3 span{opacity:.7;font-weight:400}
+.pen-miss{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pen-miss li{display:flex;align-items:center;gap:10px;font-size:14px}
+.pen-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.pen-tag{border:1px solid var(--c);color:var(--c);border-radius:var(--r-chip);padding:0 6px;font:500 11px var(--font-mono);flex:none}
+.pen-pt{font:500 13px var(--font-mono);color:var(--danger);font-variant-numeric:tabular-nums;flex:none}
+.pen-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pen-chip{border:1px solid var(--c);color:var(--c);border-radius:var(--r-chip);padding:1px 6px;font:500 12px var(--font-mono);font-variant-numeric:tabular-nums}
+.ovp .pen-ded{margin:8px 0 0;font:500 13px var(--font-mono);color:var(--danger);font-variant-numeric:tabular-nums}
+.pen-note{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.pen-older{margin-top:4px;border-top:1px solid var(--line)}
+.pen-toggle{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 0;color:var(--cyan);font:500 13px var(--font-mono);font-variant-numeric:tabular-nums}
+.pen-toggle:hover{text-decoration:underline}
+.pen-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pen-toggle[aria-expanded=true] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+.ovp .pen-totals{margin:14px 0 18px;display:flex;flex-direction:column;gap:6px;font:500 14px var(--font-mono)}
+.ovp .pen-totals div{display:flex;justify-content:space-between;gap:16px}
+.ovp .pen-totals dt{color:var(--muted);white-space:nowrap}
+.ovp .pen-totals dd{margin:0;font-variant-numeric:tabular-nums}
+.pen-bal{display:inline-block;min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
 
 /* One-shot exit: transform and opacity only */
 .ov.closing  { animation: ov-pen-out 180ms ease forwards; }
@@ -241,7 +253,6 @@ html[data-motion="off"] .ov.closing, html[data-motion="off"] .ovp.closing { anim
 
   <section class="quest boot" style="--i:2" aria-label="Daily quest">
     <div class="sys panel" style="padding:12px 14px"><small>System message</small><p><span id="typed"></span><span class="caret"></span></p></div>
-    <div class="penalty" id="penalty"><div><strong id="penTitle">Penalty active</strong><div class="sub" id="penSub">Soc needs 2 completions today.</div></div><div class="timer"><span id="timer">--:--:--</span><small>until rollover</small></div></div>
     <div class="row"><h2>Daily quest</h2><span class="sub" id="qCount">3/5</span></div>
     <div id="quests" style="display:flex;flex-direction:column;gap:8px"></div>
   </section>
@@ -252,13 +263,20 @@ html[data-motion="off"] .ov.closing, html[data-motion="off"] .ovp.closing { anim
   </div>
 
   <div class="ov" id="pen-ov" hidden>
-  <div class="ovp pen" role="dialog" aria-modal="true" aria-labelledby="pen-title" aria-describedby="pen-sub">
-    <h2 id="pen-title">Penalty applied</h2>
-    <p class="pen-sub" id="pen-sub">Missed quests were closed and the penalty was deducted.</p>
-    <div id="pen-days"></div>
-    <dl class="pen-totals" id="pen-totals"></dl>
-    <p class="pen-next" id="pen-next"></p>
-    <button class="obtn" id="pen-continue" type="button">Continue</button>
+  <div class="panel ovp pen" role="dialog" aria-modal="true" aria-labelledby="pen-title" aria-describedby="pen-sub">
+    <div class="pen-head">
+      <h2 id="pen-title">Penalty applied</h2>
+      <p class="pen-sub" id="pen-sub">Skipped quest rows were closed and deducted.</p>
+    </div>
+    <div class="pen-body" id="pen-body">
+      <div id="pen-latest"></div>
+      <div class="pen-older" id="pen-older">
+        <button class="pen-toggle" id="pen-toggle" type="button" aria-expanded="false" aria-controls="pen-older-days"><span id="pen-older-label"></span><span class="chev" aria-hidden="true"></span></button>
+        <div id="pen-older-days" hidden></div>
+      </div>
+      <dl class="pen-totals" id="pen-totals"></dl>
+    </div>
+    <div class="pen-foot"><button class="obtn" id="pen-continue" type="button">Continue</button></div>
   </div>
 </div>
 </main>
@@ -267,14 +285,13 @@ html[data-motion="off"] .ov.closing, html[data-motion="off"] .ovp.closing { anim
 <script>
 const STATS=[{k:'STR',n:'Str',c:'--stat-str'},{k:'VIT',n:'Vit',c:'--stat-vit'},{k:'INT',n:'Int',c:'--stat-int'},{k:'DISC',n:'Disc',c:'--stat-disc'},{k:'SOC',n:'Soc',c:'--stat-soc'}];
 const S={xp:65,wallet:65,stat:{STR:16,VIT:12,INT:20,DISC:10,SOC:7},mult:.5};
-const Q=[{s:'STR',n:'Squat 15x2 set',nom:5,need:1,done:1},{s:'VIT',n:'Minum air 2L',nom:5,need:1,done:1},{s:'INT',n:'Baca 10 halaman',nom:5,need:1,done:0},{s:'DISC',n:'Ibadah',nom:5,need:1,done:1},{s:'SOC',n:'Chat 1 teman',nom:5,need:2,done:0}];
+const Q=[{s:'STR',n:'Squat 15x2 set',nom:5,done:1},{s:'VIT',n:'Minum air 2L',nom:5,done:1},{s:'INT',n:'Baca 10 halaman',nom:5,done:0},{s:'DISC',n:'Ibadah',nom:5,done:1},{s:'SOC',n:'Chat 1 teman',nom:5,done:0}];
 const R=[{n:'Main game 2 jam',cost:60},{n:'Kopi susu santai',cost:35},{n:'Beli buku baru',cost:150},{n:'Jajan favorit',cost:250},{n:'Nonton bioskop',cost:800}];
-/* prototype states: ?state=freeze2 | freeze0 | notitle | empty | blocked | tiers (default: none) */
-const STATE=new URLSearchParams(location.search).get('state')||'';
+/* prototype states: ?state=freeze2 | freeze0 | notitle | empty | blocked | tiers (default: none) */const STATE=new URLSearchParams(location.search).get('state')||'';
 let FREEZES=STATE==='freeze2'?2:STATE==='freeze0'?0:1,TITLE=STATE==='notitle'?null:'Hadiah pertama',openTier=null;
 if(STATE==='empty')Q.length=0;
 if(STATE==='blocked'){S.xp=360;S.stat={STR:110,VIT:90,INT:100,DISC:53,SOC:7}}
-if(STATE==='tiers')Q[2]={s:'INT',n:'Belajar coding',tiers:[{n:'Easy',d:'30 menit',nom:5},{n:'Medium',d:'1 jam',nom:9},{n:'Hard',d:'2 jam',nom:15}],need:1,done:0};
+if(STATE==='tiers')Q[2]={s:'INT',n:'Belajar coding',tiers:[{n:'Easy',d:'30 menit',nom:5},{n:'Medium',d:'1 jam',nom:9},{n:'Hard',d:'2 jam',nom:15}],done:0};
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const award=n=>Math.ceil(n*S.mult), lvOf=x=>Math.floor(Math.sqrt(x/14))+1;
 const reduce=(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off');
@@ -301,21 +318,16 @@ function stats(){MAX=scaleMax();$('radar').setAttribute('aria-label','Radar char
   $('gateTxt').textContent=`Gate threshold: ${gate()} XP`}
 
 /* quests */
-const sat=k=>{const q=Q.find(x=>x.s===k);return !!q&&q.done>=q.need};
 function quests(){
-  const pen=$('penalty');
-  if(!Q.length){$('quests').innerHTML='<div class="empty"><h2>No tasks yet</h2><p>Add your first task to start your daily quest.</p><a class="btn" href="tasks.html">Add task</a></div>';$('qCount').textContent='';pen.style.display='none';msg('Complete at least 1 task in every stat today.');return}
-  pen.style.display='';
+  if(!Q.length){$('quests').innerHTML='<div class="empty"><h2>No tasks yet</h2><p>Add your first task to start your daily quest.</p><a class="btn" href="tasks.html">Add task</a></div>';$('qCount').textContent='';msg('Complete every quest row today.');return}
   const box='<span class="box"><svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.500"/></svg></span>';
-  $('quests').innerHTML=Q.map((q,i)=>{const st=STATS.find(s=>s.k===q.s);const d=q.done>=q.need;
+  $('quests').innerHTML=Q.map((q,i)=>{const st=STATS.find(s=>s.k===q.s);const d=q.done>=1;
+   const skip=award(q.tiers?q.tiers[0].nom:q.nom),tag=`<span class="skip">· −${skip} if skipped</span>`;
    if(q.tiers){const lo=award(q.tiers[0].nom),hi=award(q.tiers[q.tiers.length-1].nom),open=openTier===i&&!d;
-    return `<div class="qgroup"><button class="qrow${d?' done':''}" style="--c:var(${st.c})" data-i="${i}" ${d?'role="checkbox" aria-checked="true"':`aria-expanded="${open}" aria-controls="tiers-${i}"`}>${box}<span class="nm">${q.n}<small>${st.n}</small></span><span class="pts">${d?'+'+award(q.tiers[q.tierDone].nom):`+${lo} to +${hi}`}</span>${d?'':'<span class="chev" aria-hidden="true"></span>'}</button>${open?`<div class="tiers" id="tiers-${i}" role="group" aria-label="Choose effort for ${q.n}" style="--c:var(${st.c})">${q.tiers.map((t,k)=>`<button class="tier" data-i="${i}" data-t="${k}" style="--tc:var(--tier-${'rsb'[k]})"><span>${t.n}</span><small>${t.d}</small><b>+${award(t.nom)}</b></button>`).join('')}</div>`:''}</div>`}
-   return `<button class="qrow${d?' done':''}" style="--c:var(${st.c})" data-i="${i}" role="checkbox" aria-checked="${d}"><span class="box"><svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.500"/></svg></span><span class="nm">${q.n}<small>${st.n}</small></span>${q.need>1?`<span class="need">${q.done}/${q.need}</span>`:''}<span class="pts">+${award(q.nom)}</span></button>`}).join('');
-  const n=STATS.filter(s=>sat(s.k)).length;$('qCount').textContent=`${n}/5`;
-  const ok=sat('SOC');pen.classList.toggle('clear',ok);
-  $('penTitle').textContent=ok?'Penalty cleared':'Penalty active';$('penSub').textContent=ok?'Soc has 2 completions.':'Soc needs 2 completions today.';
-  $('timer').style.color=ok?'var(--ok)':'';
-  msg(n===5?'All stats completed. Daily quest done.':ok?'Penalty cleared. Finish the remaining stats.':'Complete at least 1 task in every stat today.');
+    return `<div class="qgroup"><button class="qrow${d?' done':''}" style="--c:var(${st.c})" data-i="${i}" ${d?'role="checkbox" aria-checked="true"':`aria-expanded="${open}" aria-controls="tiers-${i}"`}>${box}<span class="nm">${q.n}<small>${st.n}</small></span><span class="pts">${d?'+'+award(q.tiers[q.tierDone].nom):`+${lo} to +${hi}`} ${tag}</span>${d?'':'<span class="chev" aria-hidden="true"></span>'}</button>${open?`<div class="tiers" id="tiers-${i}" role="group" aria-label="Choose effort for ${q.n}" style="--c:var(${st.c})">${q.tiers.map((t,k)=>`<button class="tier" data-i="${i}" data-t="${k}" style="--tc:var(--tier-${'rsb'[k]})"><span>${t.n}</span><small>${t.d}</small><b>+${award(t.nom)}</b></button>`).join('')}</div>`:''}</div>`}
+   return `<button class="qrow${d?' done':''}" style="--c:var(${st.c})" data-i="${i}" role="checkbox" aria-checked="${d}"><span class="box"><svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.500"/></svg></span><span class="nm">${q.n}<small>${st.n}</small></span><span class="pts">+${award(q.nom)} ${tag}</span></button>`}).join('');
+  const done=Q.filter(q=>q.done>=1).length;$('qCount').textContent=`${done}/${Q.length}`;
+  msg(done===Q.length?'All quest rows completed. Daily quest done.':'Complete every quest row today.');
 }
 function apply(i,dir,ev,tier){
   const q=Q[i];const nom=q.tiers?q.tiers[dir>0?tier:q.tierDone].nom:q.nom;if(q.tiers&&dir>0)q.tierDone=tier;const pts=award(nom)*dir;
@@ -329,8 +341,8 @@ function apply(i,dir,ev,tier){
 $('quests').addEventListener('click',e=>{
   const t=e.target.closest('.tier');if(t){openTier=null;apply(+t.dataset.i,1,e,+t.dataset.t);return}
   const b=e.target.closest('.qrow');if(!b)return;const i=+b.dataset.i,q=Q[i];
-  if(q.tiers){if(q.done<q.need){openTier=openTier===i?null:i;quests();document.querySelector(`.qrow[data-i="${i}"]`)?.focus()}return}
-  if(q.done<q.need)apply(i,1,e)});
+  if(q.tiers){if(q.done<1){openTier=openTier===i?null:i;quests();document.querySelector(`.qrow[data-i="${i}"]`)?.focus()}return}
+  if(q.done<1)apply(i,1,e)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&openTier!=null){const i=openTier;openTier=null;quests();document.querySelector(`.qrow[data-i="${i}"]`)?.focus()}});
 function fx(e,k,pts){const r=e.currentTarget?.getBoundingClientRect?.()||{left:e.clientX,top:e.clientY,width:0};const x=e.clientX||r.left+30,y=e.clientY||r.top;
   const c=css(STATS.find(s=>s.k===k).c);
@@ -356,10 +368,6 @@ $('rewards').addEventListener('click',e=>{const b=e.target.closest('[data-r]');i
 /* typing message */
 let mt;function msg(t){clearInterval(mt);const el=$('typed');if(reduce){el.textContent=t;return}el.textContent='';let i=0;mt=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(mt)},18)}
 
-/* countdown to local midnight */
-function tick(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1e3);const f=v=>String(v).padStart(2,'0');$('timer').textContent=`${f(s/3600|0)}:${f(s%3600/60|0)}:${f(s%60)}`}
-setInterval(tick,1000);tick();
-
 /* heat strip */
 $('heat').innerHTML=[3,2,3,1,'x',3,3,2,'x',3,2,2,3,1].map((l,i)=>`<i data-l="${l}" title="${i===13?'Today':(13-i)+' days ago'}"></i>`).join('');
 
@@ -383,37 +391,83 @@ $('frz').textContent=FREEZES>1?`${FREEZES} freezes left this week`:FREEZES===1?'
   const ov=document.querySelector('.ov'),close=()=>{ov.remove();removeEventListener('keydown',esc);prev&&prev.focus&&prev.focus()},esc=e=>{if(e.key==='Escape')close()};
   $('ovc').onclick=close;addEventListener('keydown',esc);$('ovc').focus()};
  if(STATE==='levelup')open('<small id="ovl">Level up</small><div class="big">4</div><p>Level 3 to 4</p>');
- if(STATE==='rankup')open('<small id="ovl">Rank up</small><div class="big">D</div><p>Rank D</p><dl><dt>Freezes per week</dt><dd>1</dd><dt>Max points per task</dt><dd>25</dd><dt>Multiplier</dt><dd>\u00d70.7</dd><dt>Penalty per missed stat</dt><dd>\u22128</dd></dl>');
+ if(STATE==='rankup')open('<small id="ovl">Rank up</small><div class="big">D</div><p>Rank D</p><dl><dt>Freezes per week</dt><dd>1</dd><dt>Max points per task</dt><dd>25</dd><dt>Multiplier</dt><dd>\u00d70.7</dd></dl>');
  if(STATE==='rankdown'){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="notice" role="status"><span>Rank dropped to E</span><button class="lnk" id="ndis">Dismiss</button></div>');$('ndis').onclick=()=>document.querySelector('.notice').remove()}
  if(STATE==='storage')document.querySelector('header').insertAdjacentHTML('beforebegin','<div class="banner" role="alert"><span>Your data could not be saved. Export it now so you don\u2019t lose progress.</span>'+A+'</div>');
  if(STATE==='recovery'){document.querySelector('header').insertAdjacentHTML('beforebegin','<div class="banner recovery" role="status"><span>Some saved data could not be used, so it was reset. A copy was kept.</span><span>'+A+'<button class="lnk" id="rdis">Dismiss</button></span></div>');$('rdis').onclick=()=>document.querySelector('.banner').remove()}})();
 
-/* Fixture: 2 closed days, 2x under-completion, floor on Wallet, no level/rank change.
-Expose it the same way the other states expose theirs (scripts/dump-fixtures.mjs reads it). */ 
+/* Fixture: three closed days, a freeze day, a Wallet floor, no level or rank change.
+Each missed row's points follow ceil(min(nominal, cap) x multiplier) for Rank E
+(multiplier 0.5): nominal 5 -> 3, nominal 10 -> 5. Deductions are applied in day
+order with each pool floored separately at 0. Wallet starts at 9, so it reaches 0
+on the middle day and the latest day deducts nothing from it.
+Expose it the same way the other states expose theirs (scripts/dump-fixtures.mjs reads it). */
 const PENALTY_NOTICE = {
-  version: 1,
+  version: 2,
   forDate: '2026-11-04',
   days: [
-    { date: '2026-11-02', rankAtStart: 'E', nominalDeduction: 10, xpDeducted: 10, walletDeducted: 10, freezeUsed: false,
-      missed: [{ stat: 'INT', actual: 0, required: 1 }, { stat: 'SOC', actual: 0, required: 1 }] },
-    { date: '2026-11-03', rankAtStart: 'E', nominalDeduction: 10, xpDeducted: 10, walletDeducted: 6, freezeUsed: false,
-      missed: [{ stat: 'INT', actual: 0, required: 2 }, { stat: 'SOC', actual: 1, required: 2 }] },
+    {
+      date: '2026-11-02',
+      rankAtStart: 'E',
+      missed: [
+        { taskId: 'task-baca-10-halaman', taskName: 'Baca 10 halaman', stat: 'INT', points: 3 },
+        { taskId: 'task-chat-1-teman', taskName: 'Chat 1 teman', stat: 'SOC', points: 3 },
+      ],
+      statXPDeducted: [
+        { stat: 'INT', deducted: 3 },
+        { stat: 'SOC', deducted: 3 },
+      ],
+      xpDeducted: 6,
+      walletDeducted: 6,
+      nominalDeduction: 6,
+      freezeUsed: false,
+    },
+    {
+      date: '2026-11-03',
+      rankAtStart: 'E',
+      missed: [{ taskId: 'task-minum-air-2l', taskName: 'Minum air 2L', stat: 'VIT', points: 3 }],
+      statXPDeducted: [{ stat: 'VIT', deducted: 3 }],
+      xpDeducted: 3,
+      walletDeducted: 3,
+      nominalDeduction: 3,
+      freezeUsed: true,
+    },
+    {
+      date: '2026-11-04',
+      rankAtStart: 'E',
+      missed: [
+        { taskId: 'task-squat-15x2-set', taskName: 'Squat 15x2 set', stat: 'STR', points: 5 },
+        { taskId: 'task-ibadah', taskName: 'Ibadah', stat: 'DISC', points: 3 },
+      ],
+      statXPDeducted: [
+        { stat: 'STR', deducted: 5 },
+        { stat: 'DISC', deducted: 3 },
+      ],
+      xpDeducted: 8,
+      walletDeducted: 0,
+      nominalDeduction: 8,
+      freezeUsed: false,
+    },
   ],
-  balancesBefore: { xp: 52, wallet: 16 },
-  balancesAfter: { xp: 32, wallet: 0 },
-  levelBefore: 2, levelAfter: 2, rankBefore: 'E', rankAfter: 'E',
-  penaltyStats: ['INT', 'SOC'],
+  balancesBefore: { xp: 80, wallet: 9 },
+  balancesAfter: { xp: 63, wallet: 0 },
+  statXPBefore: { STR: 14, VIT: 11, INT: 8, DISC: 12, SOC: 6 },
+  statXPAfter: { STR: 9, VIT: 8, INT: 5, DISC: 9, SOC: 3 },
+  levelBefore: 3,
+  levelAfter: 3,
+  rankBefore: 'E',
+  rankAfter: 'E',
   rankDowns: [],
 };
 
 const STAT_NAME = { STR: 'Strength', VIT: 'Vitality', INT: 'Intellect', DISC: 'Discipline', SOC: 'Social' };
 const penReduced = () =>
   matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
-const list = (a) => (a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const penToken = (stat) => STATS.find((s) => s.k === stat)?.c ?? '--muted';
 const fmtDay = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
 
 function countDown(el, from, to, ms) {
-  if (penReduced() || from === to) { el.textContent = String(to); return; }
+  if (penReduced() || from === to) return; /* the static before value stays readable */
   const t0 = performance.now();
   (function step(t) {
     const p = Math.min(1, (t - t0) / ms);
@@ -422,49 +476,143 @@ function countDown(el, from, to, ms) {
   })(t0);
 }
 
-function openPenalty(n) {
-  const prev = document.activeElement;
-  document.getElementById('pen-days').innerHTML = n.days.map((d) => {
-    const nothing = d.xpDeducted === 0 && d.walletDeducted === 0;
-    const floored = !nothing && (d.xpDeducted < d.nominalDeduction || d.walletDeducted < d.nominalDeduction);
-    return `<section class="pen-day"><h3>${fmtDay(d.date)} <span>Rank ${d.rankAtStart}</span></h3>
-      <ul class="pen-miss">${d.missed.map((m) => `<li>${STAT_NAME[m.stat]} <b>${m.actual} / ${m.required}</b></li>`).join('')}</ul>
-      <p class="pen-ded">${nothing ? 'Nothing deducted: balances were already 0.'
-        : `Penalty −${d.nominalDeduction} · deducted −${d.xpDeducted} XP · −${d.walletDeducted} coins`}</p>
+function penDay(d) {
+  const names = d.missed
+    .map(
+      (m) =>
+        `<li><span class="pen-name">${m.taskName}</span><span class="pen-tag" style="--c:var(${penToken(m.stat)})">${m.stat}</span><b class="pen-pt">−${m.points}</b></li>`
+    )
+    .join('');
+  const chips = d.statXPDeducted
+    .map(
+      (s) =>
+        `<span class="pen-chip" style="--c:var(${penToken(s.stat)})">${s.stat} −${s.deducted}</span>`
+    )
+    .join('');
+  const floored = d.xpDeducted < d.nominalDeduction || d.walletDeducted < d.nominalDeduction;
+  const deducted = [
+    d.xpDeducted > 0 ? `Lifetime XP −${d.xpDeducted}` : '',
+    d.walletDeducted > 0 ? `Wallet −${d.walletDeducted}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  return `<section class="pen-day">
+      <h3>${fmtDay(d.date)} <span>Rank ${d.rankAtStart}</span></h3>
+      <ul class="pen-miss">${names}</ul>
+      <div class="pen-chips">${chips}</div>
+      ${deducted ? `<p class="pen-ded">${deducted}</p>` : ''}
       ${floored ? '<p class="pen-note">Balances cannot go below 0, so less was deducted than the penalty.</p>' : ''}
-      ${d.freezeUsed ? '<p class="pen-note">Freeze used. The streak was protected; the full penalty was still deducted.</p>' : ''}</section>`;
-  }).join('');
+      ${d.freezeUsed ? '<p class="pen-note">Freeze used. The streak was protected; the full penalty was still deducted.</p>' : ''}
+    </section>`;
+}
+
+function openPenalty(n) {
+  if (!n || n.version !== 2) return;
+
+  const days = n.days.filter(
+    (d) => d.xpDeducted > 0 || d.walletDeducted > 0 || d.statXPDeducted.length > 0
+  );
+
+  if (days.length === 0) return;
+
+  const latest = days[days.length - 1];
+  const earlier = days.slice(0, -1);
+  const prev = document.activeElement;
+
+  document.getElementById('pen-latest').innerHTML = penDay(latest);
+
+  const older = document.getElementById('pen-older');
+  const olderDays = document.getElementById('pen-older-days');
+  const toggle = document.getElementById('pen-toggle');
+
+  older.hidden = earlier.length === 0;
+  olderDays.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+  olderDays.innerHTML = earlier.map(penDay).join('');
+
+  if (earlier.length > 0) {
+    const xp = earlier.reduce((sum, d) => sum + d.xpDeducted, 0);
+    const wallet = earlier.reduce((sum, d) => sum + d.walletDeducted, 0);
+    const statXP = earlier.reduce(
+      (sum, d) => sum + d.statXPDeducted.reduce((inner, s) => inner + s.deducted, 0),
+      0
+    );
+    const parts = [
+      xp > 0 ? `−${xp} XP` : '',
+      wallet > 0 ? `−${wallet} coins` : '',
+    ].filter(Boolean);
+    document.getElementById('pen-older-label').textContent =
+      `${earlier.length} earlier day${earlier.length === 1 ? '' : 's'} · ${parts.length > 0 ? parts.join(' · ') : `−${statXP} stat XP`}`;
+  }
 
   const row = (label, b, a, id) =>
-    `<div><dt>${label}</dt><dd><span class="pen-bal" ${id ? `id="${id}" aria-hidden="true"` : ''}>${b}</span> → ${a}</dd></div>`;
+    `<div><dt>${label}</dt><dd><span class="pen-bal"${id ? ` id="${id}" aria-hidden="true"` : ''}>${b}</span> → ${a}</dd></div>`;
+
+  const changedStats = STATS.filter((s) => n.statXPBefore[s.k] !== n.statXPAfter[s.k]);
+
   document.getElementById('pen-totals').innerHTML =
     row('Lifetime XP', n.balancesBefore.xp, n.balancesAfter.xp, 'pen-xp') +
     row('Wallet', n.balancesBefore.wallet, n.balancesAfter.wallet, 'pen-wallet') +
+    changedStats
+      .map((s) => row(STAT_NAME[s.k], n.statXPBefore[s.k], n.statXPAfter[s.k]))
+      .join('') +
     (n.levelBefore !== n.levelAfter ? row('Level', n.levelBefore, n.levelAfter) : '') +
     (n.rankBefore !== n.rankAfter ? row('Rank', n.rankBefore, n.rankAfter) : '');
 
-  const names = n.penaltyStats.map((s) => STAT_NAME[s]);
-  document.getElementById('pen-next').textContent = names.length
-    ? `Today: ${list(names)} ${names.length > 1 ? 'need' : 'needs'} 2 completions ${names.length > 1 ? 'each' : ''}. The same task can be completed twice.`.replace(' .', '.')
-    : '';
-
-  const ov = document.getElementById('pen-ov'), panel = ov.querySelector('.ovp');
-  ov.classList.remove('closing'); panel.classList.remove('closing'); ov.hidden = false;
+  const ov = document.getElementById('pen-ov');
+  const panel = ov.querySelector('.ovp');
+  const body = document.getElementById('pen-body');
   const btn = document.getElementById('pen-continue');
-  btn.focus();
+
+  ov.classList.remove('closing');
+  panel.classList.remove('closing');
+  ov.hidden = false;
+  body.scrollTop = 0;
+  btn.focus({ preventScroll: true });
+
   countDown(document.getElementById('pen-xp'), n.balancesBefore.xp, n.balancesAfter.xp, 900);
   countDown(document.getElementById('pen-wallet'), n.balancesBefore.wallet, n.balancesAfter.wallet, 900);
 
+  toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    olderDays.hidden = open;
+  };
+
+  const focusables = () =>
+    Array.from(panel.querySelectorAll('button:not([disabled])')).filter(
+      (el) => el.getClientRects().length > 0
+    );
+
   const close = () => {
     document.removeEventListener('keydown', onKey);
-    const done = () => { ov.hidden = true; ov.classList.remove('closing'); panel.classList.remove('closing'); prev && prev.focus && prev.focus(); };
+    const done = () => {
+      ov.hidden = true;
+      ov.classList.remove('closing');
+      panel.classList.remove('closing');
+      prev && prev.focus && prev.focus();
+    };
     if (penReduced()) return done();
-    ov.classList.add('closing'); panel.classList.add('closing'); setTimeout(done, 180);
+    ov.classList.add('closing');
+    panel.classList.add('closing');
+    setTimeout(done, 180);
   };
+
   const onKey = (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); close(); }          // Escape = Continue
-    if (e.key === 'Tab') { e.preventDefault(); btn.focus(); }         // single focusable element
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }   // Escape = Continue
+    if (e.key === 'Tab') {
+      const f = focusables();
+      if (f.length === 0) return;
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = e.shiftKey
+        ? i <= 0 ? f.length - 1 : i - 1
+        : i < 0 || i === f.length - 1 ? 0 : i + 1;
+      f[next].focus();
+    }
   };
+
   document.addEventListener('keydown', onKey);
   btn.onclick = close;
 }

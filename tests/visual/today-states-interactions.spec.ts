@@ -2,6 +2,7 @@ import { expect, test } from './harness';
 import type { Page } from '@playwright/test';
 import { passesBalanceGate } from '../../src/engine/balance';
 import { pointsAwarded } from '../../src/engine/points';
+import type { PenaltyNotice } from '../../src/lib/penalty-notice';
 import { STATS, type Stat } from '../../src/lib/types';
 import { CONTEXT_OPTIONS, PAGES, openApp, type PageSpec } from './harness';
 
@@ -134,7 +135,6 @@ test.describe('overlays and notices', () => {
     await expect(details).toContainText('Freezes per week 1');
     await expect(details).toContainText('Max points per task 25');
     await expect(details).toContainText('Multiplier ×0.7');
-    await expect(details).toContainText('Penalty per missed stat −8');
   });
 
   test('dismisses the rank-down notice through the seen flag', async ({ browser }) => {
@@ -167,33 +167,37 @@ test.describe('overlays and notices', () => {
     await expect(panel).toHaveAttribute('aria-modal', 'true');
     await expect(page.locator('#pen-title')).toHaveText('Penalty applied');
     await expect(page.locator('#pen-sub')).toHaveText(
-      'Missed quests were closed and the penalty was deducted.'
+      'Skipped quest rows were closed and deducted.'
     );
 
-    await expect(days).toHaveCount(2);
-    await expect(days.first().locator('h3')).toHaveText('Nov 2 Rank E');
-    await expect(days.first().locator('.pen-miss')).toContainText('Intellect 0 / 1');
-    await expect(days.first().locator('.pen-miss')).toContainText('Social 0 / 1');
-    await expect(days.first().locator('.pen-ded')).toHaveText(
-      'Penalty −10 · deducted −10 XP · −10 coins'
-    );
-    await expect(days.nth(1).locator('.pen-ded')).toHaveText(
-      'Penalty −10 · deducted −10 XP · −6 coins'
-    );
-    await expect(days.nth(1).locator('.pen-note')).toHaveText(
+    await expect(days).toHaveCount(3);
+
+    const latest = page.locator('#pen-latest .pen-day');
+
+    await expect(latest.locator('h3')).toHaveText('Nov 4 Rank E');
+    await expect(latest.locator('.pen-miss')).toContainText('Squat 15x2 set');
+    await expect(latest.locator('.pen-miss')).toContainText('Ibadah');
+    await expect(latest.locator('.pen-miss')).toContainText('−5');
+    await expect(latest.locator('.pen-chips')).toContainText('STR −5');
+    await expect(latest.locator('.pen-chips')).toContainText('DISC −3');
+    await expect(latest.locator('.pen-ded')).toHaveText('Lifetime XP −8');
+    await expect(latest.locator('.pen-note')).toHaveText(
       'Balances cannot go below 0, so less was deducted than the penalty.'
     );
 
-    await expect(page.locator('.pen-totals')).toContainText('Lifetime XP 32 → 32');
-    await expect(page.locator('.pen-totals')).toContainText('Wallet 0 → 0');
-    await expect(page.locator('#pen-next')).toHaveText(
-      'Today: Intellect and Social need 2 completions each. The same task can be completed twice.'
-    );
+    await expect(page.locator('#pen-toggle')).toContainText('2 earlier days · −9 XP · −9 coins');
+    await expect(page.locator('.pen-totals')).toContainText('Lifetime XP 80 → 63');
+    await expect(page.locator('.pen-totals')).toContainText('Wallet 9 → 0');
+    await expect(page.locator('.pen-totals')).toContainText('Strength 14 → 9');
+    await expect(page.locator('.pen-totals')).toContainText('Social 6 → 3');
 
     const close = page.locator('#pen-continue');
+
     await expect(close).toHaveText('Continue');
     await expect(close).toBeFocused();
 
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#pen-toggle')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(close).toBeFocused();
 
@@ -203,6 +207,86 @@ test.describe('overlays and notices', () => {
     const ledger = await page.evaluate(() => localStorage.getItem('daily-tracker:penaltyNotice'));
 
     expect(ledger).toBeNull();
+  });
+
+  test('hides zero pools in the day line and follows the summary rule', async ({ browser }) => {
+    const page = await openState(browser, 'penalty');
+    const seeded: PenaltyNotice = {
+      version: 2,
+      forDate: '2026-10-15',
+      days: [
+        {
+          date: '2026-10-12',
+          rankAtStart: 'E',
+          missed: [{ taskId: 'pen-str', taskName: 'Alpha', stat: 'STR', points: 3 }],
+          statXPDeducted: [{ stat: 'STR', deducted: 3 }],
+          xpDeducted: 3,
+          walletDeducted: 3,
+          nominalDeduction: 3,
+          freezeUsed: false,
+        },
+        {
+          date: '2026-10-13',
+          rankAtStart: 'E',
+          missed: [{ taskId: 'pen-vit', taskName: 'Beta', stat: 'VIT', points: 3 }],
+          statXPDeducted: [{ stat: 'VIT', deducted: 3 }],
+          xpDeducted: 3,
+          walletDeducted: 0,
+          nominalDeduction: 3,
+          freezeUsed: false,
+        },
+        {
+          date: '2026-10-14',
+          rankAtStart: 'E',
+          missed: [{ taskId: 'pen-int', taskName: 'Gamma', stat: 'INT', points: 5 }],
+          statXPDeducted: [{ stat: 'INT', deducted: 5 }],
+          xpDeducted: 0,
+          walletDeducted: 0,
+          nominalDeduction: 5,
+          freezeUsed: false,
+        },
+      ],
+      balancesBefore: { xp: 6, wallet: 3 },
+      balancesAfter: { xp: 0, wallet: 0 },
+      statXPBefore: { STR: 10, VIT: 10, INT: 10, DISC: 10, SOC: 10 },
+      statXPAfter: { STR: 7, VIT: 7, INT: 5, DISC: 10, SOC: 10 },
+      levelBefore: 3,
+      levelAfter: 3,
+      rankBefore: 'E',
+      rankAfter: 'E',
+      rankDowns: [],
+    };
+
+    await page.evaluate((notice) => {
+      localStorage.setItem('daily-tracker:penaltyNotice', JSON.stringify(notice));
+    }, seeded);
+
+    const url = new URL(page.url());
+    url.search = '';
+    url.hash = '#/today';
+    await page.goto(url.toString());
+
+    const overlay = page.locator('#pen-ov');
+    const latest = page.locator('#pen-latest .pen-day');
+
+    await expect(overlay).toBeVisible();
+    await expect(page.locator('.pen-day')).toHaveCount(3);
+    await expect(overlay).not.toContainText('−0');
+
+    await expect(latest.locator('.pen-ded')).toHaveCount(0);
+    await expect(latest.locator('.pen-chips')).toContainText('INT −5');
+    await expect(latest.locator('.pen-note')).toHaveText(
+      'Balances cannot go below 0, so less was deducted than the penalty.'
+    );
+
+    await expect(page.locator('#pen-toggle')).toContainText('2 earlier days · −6 XP · −3 coins');
+
+    await page.locator('#pen-toggle').click();
+
+    const older = page.locator('#pen-older-days .pen-day');
+
+    await expect(older.nth(0).locator('.pen-ded')).toHaveText('Lifetime XP −3 · Wallet −3');
+    await expect(older.nth(1).locator('.pen-ded')).toHaveText('Lifetime XP −3');
   });
 
   test('uses the write-failure banner role and exports', async ({ browser }) => {

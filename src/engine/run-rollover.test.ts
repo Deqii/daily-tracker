@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DailyQuestDay, LocalDate, Stat, Task, UserState } from '../lib/types';
+import type { Completion, DailyQuestDay, LocalDate, Stat, Task, UserState } from '../lib/types';
 import { STATS } from '../lib/types';
 import { selectDailyTasks } from './daily';
 import { completeTask } from './complete-task';
@@ -17,8 +17,8 @@ const anchor = (id: string, stat: Stat): Task => ({
   familyName: `Task ${stat}`,
   stat,
   isAnchor: true,
-  variants: [{ tier: 'easy', description: '5 reps', points: 5 }],
-  createdAt: '2026-10-01T00:00:00+00:00',
+  variants: [{ tier: 'easy', description: '10 reps', points: 10 }],
+  createdAt: '2020-01-01T00:00:00+00:00',
 });
 
 const fiveAnchors = (): Task[] => STATS.map((stat) => anchor(`a${stat}`, stat));
@@ -67,18 +67,37 @@ const openDay = (date: LocalDate, overrides: Partial<DailyQuestDay> = {}): Daily
 const makeState = (
   options: {
     tasks?: Task[];
+    completions?: Completion[];
     dailyQuestLog?: DailyQuestDay[];
     userState?: Partial<UserState>;
   } = {}
 ): AppState => ({
   tasks: options.tasks ?? fiveAnchors(),
-  completions: [],
+  completions: options.completions ?? [],
   dailyQuestLog: options.dailyQuestLog ?? [openDay('2026-10-10')],
   rewards: [],
   rewardPurchases: [],
   userState: userState(options.userState),
   milestoneEvents: [],
 });
+
+const completion = (taskId: string, localDate: LocalDate): Completion => {
+  const stat = taskId.slice(1) as Stat;
+
+  return {
+    id: `c-${taskId}-${localDate}`,
+    taskId,
+    taskName: `Task ${stat}`,
+    stat,
+    variantTier: null,
+    pointsAwarded: 5,
+    completedAt: `${localDate}T09:00:00+07:00`,
+    localDate,
+  };
+};
+
+const completedAll = (date: LocalDate): Completion[] =>
+  fiveAnchors().map((task) => completion(task.id, date));
 
 const completeTasks = (state: AppState, now: Date, taskIds: string[]): AppState => {
   let next = state;
@@ -134,7 +153,7 @@ describe('runRollover', () => {
     expect(next.userState.lifetimeXP).toBe(0);
     expect(next.userState.wallet).toBe(0);
     expect(next.userState.rank).toBe('E');
-    expect(next.userState.penaltyStats).toEqual(['STR', 'VIT', 'INT', 'DISC', 'SOC']);
+    expect(next.userState.penaltyStats).toEqual([]);
     expect(next.userState.freezesUsedThisWeek).toBe(1);
     expect(next.userState.currentStreak).toBe(0);
 
@@ -154,7 +173,7 @@ describe('runRollover', () => {
     const today = next.dailyQuestLog.find((day) => day.date === '2026-10-14');
     expect(today).toMatchObject({
       closed: false,
-      requiredCompletions: requiredAll(2),
+      requiredCompletions: requiredAll(),
       actualCompletions: zeroCounts(),
       netPointsChange: 0,
     });
@@ -173,8 +192,8 @@ describe('runRollover', () => {
     });
     const { state: next, events } = runRollover(state, '2026-10-11', ids());
 
-    expect(next.userState.lifetimeXP).toBe(320);
-    expect(next.userState.wallet).toBe(320);
+    expect(next.userState.lifetimeXP).toBe(325);
+    expect(next.userState.wallet).toBe(325);
     expect(next.userState.rank).toBe('E');
     expect(events).toEqual([
       { id: 'id1', type: 'rankDown', localDate: '2026-10-10', from: 'D', to: 'E', seen: false },
@@ -184,8 +203,8 @@ describe('runRollover', () => {
     const closed = next.dailyQuestLog.find((day) => day.date === '2026-10-10');
     expect(closed).toMatchObject({
       closed: true,
-      netPointsChange: -40,
-      lifetimeXPEnd: 320,
+      netPointsChange: -35,
+      lifetimeXPEnd: 325,
       levelEnd: 5,
       rankEnd: 'E',
     });
@@ -208,8 +227,8 @@ describe('runRollover', () => {
     const second = runRollover(afterDrop.state, '2026-10-12', ids());
     const day = second.state.dailyQuestLog.find((candidate) => candidate.date === '2026-10-11');
 
-    expect(second.state.userState.lifetimeXP).toBe(295);
-    expect(second.state.userState.wallet).toBe(295);
+    expect(second.state.userState.lifetimeXP).toBe(300);
+    expect(second.state.userState.wallet).toBe(300);
     expect(day?.netPointsChange).toBe(-25);
   });
 
@@ -234,7 +253,7 @@ describe('runRollover', () => {
 
     expect(next.userState.lifetimeXP).toBe(95);
     expect(next.userState.wallet).toBe(95);
-    expect(next.userState.penaltyStats).toEqual(['STR']);
+    expect(next.userState.penaltyStats).toEqual([]);
   });
 
   it('extends the streak when a day counts and uses freezes when it does not (PRD 2.1)', () => {
@@ -331,7 +350,7 @@ describe('runRollover', () => {
     expect(state).toEqual(snapshot);
   });
 
-  it('reproduces Appendix A scenario 1 through completeTask and runRollover', () => {
+  it('reproduces Appendix A scenario 1 through completeTask and runRollover under the row rule', () => {
     let state = makeState({ dailyQuestLog: [openDay('2026-10-10')] });
 
     state = completeTasks(state, new Date('2026-10-10T12:00:00'), [
@@ -340,12 +359,12 @@ describe('runRollover', () => {
       'aINT',
       'aDISC',
     ]);
-    expect(state.userState.lifetimeXP).toBe(112);
+    expect(state.userState.lifetimeXP).toBe(120);
 
     state = runRollover(state, '2026-10-11', ids()).state;
-    expect(state.userState.lifetimeXP).toBe(107);
-    expect(state.userState.wallet).toBe(107);
-    expect(state.userState.penaltyStats).toEqual(['SOC']);
+    expect(state.userState.lifetimeXP).toBe(115);
+    expect(state.userState.wallet).toBe(115);
+    expect(state.userState.penaltyStats).toEqual([]);
 
     state = completeTasks(state, new Date('2026-10-11T12:00:00'), [
       'aSTR',
@@ -354,11 +373,19 @@ describe('runRollover', () => {
       'aDISC',
       'aSOC',
     ]);
-    expect(state.userState.lifetimeXP).toBe(122);
+    expect(state.userState.lifetimeXP).toBe(140);
+    expect(state.milestoneEvents).toHaveLength(1);
+    expect(state.milestoneEvents[0]).toMatchObject({
+      type: 'levelUp',
+      localDate: '2026-10-11',
+      from: 3,
+      to: 4,
+      seen: false,
+    });
 
     state = runRollover(state, '2026-10-12', ids()).state;
-    expect(state.userState.lifetimeXP).toBe(117);
-    expect(state.userState.penaltyStats).toEqual(['SOC']);
+    expect(state.userState.lifetimeXP).toBe(140);
+    expect(state.userState.wallet).toBe(140);
 
     state = completeTasks(state, new Date('2026-10-12T12:00:00'), [
       'aSTR',
@@ -366,27 +393,18 @@ describe('runRollover', () => {
       'aINT',
       'aDISC',
       'aSOC',
-      'aSOC',
     ]);
-    expect(state.userState.lifetimeXP).toBe(135);
-    expect(state.milestoneEvents).toHaveLength(1);
-    expect(state.milestoneEvents[0]).toMatchObject({
-      type: 'levelUp',
-      localDate: '2026-10-12',
-      from: 3,
-      to: 4,
-      seen: false,
-    });
+    expect(state.userState.lifetimeXP).toBe(165);
 
     state = runRollover(state, '2026-10-13', ids()).state;
-    expect(state.userState.wallet).toBe(135);
+    expect(state.userState.wallet).toBe(165);
     expect(state.userState.penaltyStats).toEqual([]);
     expect(state.userState.statXP).toEqual({
-      STR: 29,
-      VIT: 29,
-      INT: 29,
-      DISC: 29,
-      SOC: 29,
+      STR: 35,
+      VIT: 35,
+      INT: 35,
+      DISC: 35,
+      SOC: 25,
     });
   });
 });
@@ -399,104 +417,106 @@ describe('runRollover penaltyNotice', () => {
     expect(result.penaltyNotice).toBeNull();
   });
 
-  it('returns null when the closed day has no missed stat', () => {
-    const state = makeState({
-      dailyQuestLog: [openDay('2026-10-10', { actualCompletions: requiredAll() })],
-    });
+  it('returns null when every row of the closed day was completed', () => {
+    const state = makeState({ completions: completedAll('2026-10-10') });
     const result = runRollover(state, '2026-10-11', ids());
 
     expect(result.penaltyNotice).toBeNull();
+    expect(result.state.userState.lifetimeXP).toBe(100);
+    expect(result.state.userState.wallet).toBe(100);
   });
 
-  it('describes one missed stat with its actual and required counts', () => {
+  it('describes one missed row with its task, stat and points', () => {
     const state = makeState({
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          actualCompletions: { STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 0 },
-        }),
-      ],
+      completions: fiveAnchors()
+        .filter((task) => task.id !== 'aSOC')
+        .map((task) => completion(task.id, '2026-10-10')),
     });
     const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
 
     expect(penaltyNotice).toEqual({
-      version: 1,
+      version: 2,
       forDate: '2026-10-11',
       days: [
         {
           date: '2026-10-10',
           rankAtStart: 'E',
-          missed: [{ stat: 'SOC', actual: 0, required: 1 }],
+          missed: [{ taskId: 'aSOC', taskName: 'Task SOC', stat: 'SOC', points: 5 }],
+          statXPDeducted: [{ stat: 'SOC', deducted: 5 }],
           nominalDeduction: 5,
           xpDeducted: 5,
           walletDeducted: 5,
-          freezeUsed: false,
+          freezeUsed: true,
         },
       ],
       balancesBefore: { xp: 100, wallet: 100 },
       balancesAfter: { xp: 95, wallet: 95 },
+      statXPBefore: { STR: 20, VIT: 20, INT: 20, DISC: 20, SOC: 20 },
+      statXPAfter: { STR: 20, VIT: 20, INT: 20, DISC: 20, SOC: 15 },
       levelBefore: 3,
       levelAfter: 3,
       rankBefore: 'E',
       rankAfter: 'E',
-      penaltyStats: ['SOC'],
       rankDowns: [],
     });
   });
 
-  it('lists two missed stats in fixed stat order', () => {
+  it('lists missed rows in fixed stat order', () => {
     const state = makeState({
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          actualCompletions: { STR: 1, VIT: 1, INT: 1, DISC: 0, SOC: 0 },
-        }),
-      ],
+      completions: fiveAnchors()
+        .filter((task) => task.id !== 'aDISC' && task.id !== 'aSOC')
+        .map((task) => completion(task.id, '2026-10-10')),
     });
     const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
 
-    expect(penaltyNotice?.days[0]?.missed).toEqual([
-      { stat: 'DISC', actual: 0, required: 1 },
-      { stat: 'SOC', actual: 0, required: 1 },
-    ]);
+    expect(penaltyNotice?.days[0]?.missed.map((miss) => miss.stat)).toEqual(['DISC', 'SOC']);
     expect(penaltyNotice?.days[0]?.nominalDeduction).toBe(10);
     expect(penaltyNotice?.balancesAfter).toEqual({ xp: 90, wallet: 90 });
-    expect(penaltyNotice?.penaltyStats).toEqual(['DISC', 'SOC']);
   });
 
-  it('records 1 of 2 as a miss and 2 of 2 as satisfied', () => {
-    const missed = makeState({
-      userState: { penaltyStats: ['SOC'] },
+  it('never requires a second completion, even with a legacy required=2 day', () => {
+    const state = makeState({
+      completions: completedAll('2026-10-10'),
+      dailyQuestLog: [openDay('2026-10-10', { closed: true, requiredCompletions: requiredAll(2) })],
+    });
+    const { state: next, penaltyNotice } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
+    expect(next.userState.lifetimeXP).toBe(100);
+    expect(
+      next.dailyQuestLog.find((day) => day.date === '2026-10-11')?.requiredCompletions
+    ).toEqual(requiredAll());
+  });
+
+  it('migrates the open day before closing it on rollover', () => {
+    const state = makeState({
+      completions: completedAll('2026-10-10'),
       dailyQuestLog: [
         openDay('2026-10-10', {
-          requiredCompletions: { ...requiredAll(), SOC: 2 },
-          actualCompletions: { STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 1 },
+          requiredCompletions: requiredAll(2),
+          actualCompletions: requiredAll(1),
         }),
       ],
+      userState: { penaltyStats: ['STR'] },
     });
-    const missedNotice = runRollover(missed, '2026-10-11', ids()).penaltyNotice;
+    const { state: next, penaltyNotice } = runRollover(state, '2026-10-11', ids());
 
-    expect(missedNotice?.days[0]?.missed).toEqual([{ stat: 'SOC', actual: 1, required: 2 }]);
-
-    const satisfied = makeState({
-      userState: { penaltyStats: ['SOC'] },
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          requiredCompletions: { ...requiredAll(), SOC: 2 },
-          actualCompletions: { STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 2 },
-        }),
-      ],
-    });
-
-    expect(runRollover(satisfied, '2026-10-11', ids()).penaltyNotice).toBeNull();
+    expect(penaltyNotice).toBeNull();
+    expect(next.userState.penaltyStats).toEqual([]);
+    expect(
+      next.dailyQuestLog.find((day) => day.date === '2026-10-10')?.requiredCompletions
+    ).toEqual(requiredAll(1));
+    expect(
+      next.dailyQuestLog.find((day) => day.date === '2026-10-11')?.requiredCompletions
+    ).toEqual(requiredAll(1));
   });
 
   it('records the actual deduction after each pool floor', () => {
     const state = makeState({
       userState: { lifetimeXP: 3, wallet: 10 },
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          actualCompletions: { STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 0 },
-        }),
-      ],
+      completions: fiveAnchors()
+        .filter((task) => task.id !== 'aSOC')
+        .map((task) => completion(task.id, '2026-10-10')),
     });
     const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
 
@@ -508,19 +528,32 @@ describe('runRollover penaltyNotice', () => {
     expect(penaltyNotice?.balancesAfter).toEqual({ xp: 0, wallet: 5 });
   });
 
-  it('records a day where nothing could be deducted', () => {
-    const state = makeState({
-      userState: { lifetimeXP: 0, wallet: 0 },
-      dailyQuestLog: [openDay('2026-10-10')],
-    });
+  it('records a day that deducts only stat XP when both balances are already 0', () => {
+    const state = makeState({ userState: { lifetimeXP: 0, wallet: 0 } });
     const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
 
     expect(penaltyNotice?.days[0]).toMatchObject({
       nominalDeduction: 25,
       xpDeducted: 0,
       walletDeducted: 0,
+      statXPDeducted: [
+        { stat: 'STR', deducted: 5 },
+        { stat: 'VIT', deducted: 5 },
+        { stat: 'INT', deducted: 5 },
+        { stat: 'DISC', deducted: 5 },
+        { stat: 'SOC', deducted: 5 },
+      ],
     });
     expect(penaltyNotice?.balancesAfter).toEqual({ xp: 0, wallet: 0 });
+  });
+
+  it('returns no notice when every pool is already at zero', () => {
+    const state = makeState({
+      userState: { lifetimeXP: 0, wallet: 0, statXP: zeroCounts() },
+    });
+    const { penaltyNotice } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
   });
 
   it('summarizes four closed days in one notice', () => {
@@ -560,9 +593,9 @@ describe('runRollover penaltyNotice', () => {
     expect(penaltyNotice?.rankDowns).toEqual([{ localDate: '2026-10-10', from: 'D', to: 'E' }]);
     expect(penaltyNotice?.days[0]).toMatchObject({
       rankAtStart: 'D',
-      nominalDeduction: 40,
-      xpDeducted: 40,
-      walletDeducted: 40,
+      nominalDeduction: 35,
+      xpDeducted: 35,
+      walletDeducted: 35,
     });
   });
 
@@ -581,11 +614,11 @@ describe('runRollover penaltyNotice', () => {
 
     expect(penaltyNotice?.days[0]).toMatchObject({
       freezeUsed: true,
-      nominalDeduction: 65,
-      xpDeducted: 65,
-      walletDeducted: 65,
+      nominalDeduction: 45,
+      xpDeducted: 45,
+      walletDeducted: 45,
     });
-    expect(penaltyNotice?.balancesAfter).toEqual({ xp: 1935, wallet: 1935 });
+    expect(penaltyNotice?.balancesAfter).toEqual({ xp: 1955, wallet: 1955 });
   });
 
   it('returns null on the second call with the same today and keeps the state', () => {
@@ -749,20 +782,16 @@ describe('runRollover day-boundary edge cases', () => {
 });
 
 /**
- * Orchestration-level coverage for the penalty deduction and the 2x cap (PRD §2.1, §7.4). The
- * per-rank amounts and the requirement arithmetic are unit-tested in `evaluation.test.ts`; these
- * tests pin how they surface through `runRollover`: flags, requirement, balances, and events.
+ * Orchestration-level coverage for the per-row deduction (PRD §2.1, §7.4; D26). The per-rank
+ * amounts and the requirement arithmetic are unit-tested in `evaluation.test.ts` and
+ * `row-penalty.test.ts`; these tests pin how they surface through `runRollover`: rows, balances,
+ * requirements, and events.
  */
-describe('penalty deduction and the 2x cap through runRollover', () => {
-  const required = (overrides: Partial<Record<Stat, number>>): Record<Stat, number> => ({
-    ...zeroCounts(),
-    ...overrides,
-  });
-
+describe('per-row deduction through runRollover', () => {
   const closedByDate = (state: AppState, date: LocalDate): DailyQuestDay | undefined =>
     state.dailyQuestLog.find((day) => day.date === date);
 
-  it('caps a repeatedly missed stat at a requirement of 2 and charges one penalty per day', () => {
+  it('deducts one row per day and never raises the requirement above 1', () => {
     const state = makeState({
       tasks: [anchor('aSTR', 'STR')],
       userState: { lifetimeXP: 100, wallet: 100, rank: 'E', lastRolloverDate: '2026-10-10' },
@@ -779,64 +808,51 @@ describe('penalty deduction and the 2x cap through runRollover', () => {
       '2026-10-13',
       '2026-10-14',
     ]);
-    expect(closedDays.map((day) => day.requiredCompletions.STR)).toEqual([1, 2, 2, 2, 2]);
+    expect(closedDays.map((day) => day.requiredCompletions.STR)).toEqual([1, 1, 1, 1, 1]);
     expect(closedDays.map((day) => day.netPointsChange)).toEqual([-5, -5, -5, -5, -5]);
     expect(closedDays.map((day) => day.lifetimeXPEnd)).toEqual([95, 90, 85, 80, 75]);
 
     expect(next.userState.lifetimeXP).toBe(75);
     expect(next.userState.wallet).toBe(75);
-    expect(next.userState.penaltyStats).toEqual(['STR']);
-    expect(closedByDate(next, '2026-10-15')?.requiredCompletions.STR).toBe(2);
+    expect(next.userState.penaltyStats).toEqual([]);
+    expect(closedByDate(next, '2026-10-15')?.requiredCompletions.STR).toBe(1);
     expect(events).toEqual([]);
   });
 
-  it('charges the full penalty once for a penalized stat that is only half satisfied (1 of 2)', () => {
-    const state = makeState({
-      tasks: [anchor('aSTR', 'STR')],
-      userState: {
-        lifetimeXP: 100,
-        wallet: 100,
-        rank: 'E',
-        penaltyStats: ['STR'],
-        lastRolloverDate: '2026-10-10',
-      },
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          requiredCompletions: required({ STR: 2 }),
-          actualCompletions: required({ STR: 1 }),
-        }),
-      ],
+  it('charges each missed row separately, including two rows of the same stat', () => {
+    const rotating = { ...anchor('rSTR', 'STR'), isAnchor: false };
+    const tasks = [...fiveAnchors(), rotating];
+    const oneMiss = makeState({
+      tasks,
+      completions: ['aSTR', 'aVIT', 'aINT', 'aDISC', 'aSOC'].map((id) =>
+        completion(id, '2026-10-10')
+      ),
+      dailyQuestLog: [openDay('2026-10-10', { selectedTaskIdPerStat: { STR: 'rSTR' } })],
     });
-    const { state: next, events } = runRollover(state, '2026-10-11', ids());
+    const first = runRollover(oneMiss, '2026-10-11', ids());
 
-    expect(closedByDate(next, '2026-10-10')).toMatchObject({
-      closed: true,
-      netPointsChange: -5,
-      lifetimeXPEnd: 95,
+    expect(first.penaltyNotice?.days[0]?.missed.map((miss) => miss.taskId)).toEqual(['rSTR']);
+    expect(first.state.userState.lifetimeXP).toBe(95);
+
+    const twoMisses = makeState({
+      tasks,
+      completions: ['aVIT', 'aINT', 'aDISC', 'aSOC'].map((id) => completion(id, '2026-10-10')),
+      dailyQuestLog: [openDay('2026-10-10', { selectedTaskIdPerStat: { STR: 'rSTR' } })],
     });
-    expect(next.userState.lifetimeXP).toBe(95);
-    expect(next.userState.wallet).toBe(95);
-    expect(next.userState.penaltyStats).toEqual(['STR']);
-    expect(closedByDate(next, '2026-10-11')?.requiredCompletions.STR).toBe(2);
-    expect(events).toEqual([]);
+    const second = runRollover(twoMisses, '2026-10-11', ids());
+
+    expect(second.penaltyNotice?.days[0]?.missed.map((miss) => miss.taskId)).toEqual([
+      'aSTR',
+      'rSTR',
+    ]);
+    expect(second.penaltyNotice?.days[0]?.nominalDeduction).toBe(10);
+    expect(second.state.userState.lifetimeXP).toBe(90);
   });
 
-  it('clears the 2x flag and returns the requirement to 1 when the stat is satisfied (2 of 2)', () => {
+  it('clears a row as soon as it has one completion, regardless of a stored legacy requirement', () => {
     const state = makeState({
-      tasks: [anchor('aSTR', 'STR')],
-      userState: {
-        lifetimeXP: 100,
-        wallet: 100,
-        rank: 'E',
-        penaltyStats: ['STR'],
-        lastRolloverDate: '2026-10-10',
-      },
-      dailyQuestLog: [
-        openDay('2026-10-10', {
-          requiredCompletions: required({ STR: 2 }),
-          actualCompletions: required({ STR: 2 }),
-        }),
-      ],
+      completions: completedAll('2026-10-10'),
+      dailyQuestLog: [openDay('2026-10-10', { closed: true, requiredCompletions: requiredAll(2) })],
     });
     const { state: next, events } = runRollover(state, '2026-10-11', ids());
 
@@ -847,8 +863,6 @@ describe('penalty deduction and the 2x cap through runRollover', () => {
     });
     expect(next.userState.lifetimeXP).toBe(100);
     expect(next.userState.wallet).toBe(100);
-    expect(next.userState.penaltyStats).toEqual([]);
-    expect(closedByDate(next, '2026-10-11')?.requiredCompletions.STR).toBe(1);
     expect(events).toEqual([]);
   });
 });
@@ -871,13 +885,75 @@ describe('runRollover balance gate (Appendix A scenario 4)', () => {
     });
     const { state: next, events } = runRollover(state, '2026-10-11', ids());
 
-    expect(next.userState.lifetimeXP).toBe(160);
+    expect(next.userState.lifetimeXP).toBe(165);
     expect(next.userState.rank).toBe('E');
     expect(events).toEqual([
       { id: 'id1', type: 'rankDown', localDate: '2026-10-10', from: 'D', to: 'E', seen: false },
     ]);
 
     const closed = next.dailyQuestLog.find((day) => day.date === '2026-10-10');
-    expect(closed).toMatchObject({ levelEnd: 4, rankEnd: 'E', netPointsChange: -40 });
+    expect(closed).toMatchObject({ levelEnd: 4, rankEnd: 'E', netPointsChange: -35 });
+  });
+});
+
+describe('per-row deduction edge cases', () => {
+  it("closes a skipped day against the task list that existed then, not today's list", () => {
+    const early = anchor('aEarly', 'STR');
+    const late = {
+      ...anchor('aLate', 'STR'),
+      createdAt: '2026-10-12T08:00:00+07:00',
+    };
+    const state = makeState({
+      tasks: [early, late],
+      userState: { lifetimeXP: 100, wallet: 100, lastRolloverDate: '2026-10-10' },
+      dailyQuestLog: [openDay('2026-10-10')],
+    });
+
+    const { state: next } = runRollover(state, '2026-10-13', ids());
+    const closed = next.dailyQuestLog.filter((day) => day.closed);
+
+    // aLate was created on 2026-10-12, so it is not a row on any of the three closed days.
+    expect(closed.map((day) => day.netPointsChange)).toEqual([-5, -5, -5]);
+    expect(next.userState.lifetimeXP).toBe(85);
+  });
+
+  it('loads a legacy day with two completions of one row without error and without a penalty', () => {
+    const state = makeState({
+      tasks: [anchor('aSTR', 'STR')],
+      userState: { lifetimeXP: 100, wallet: 100, lastRolloverDate: '2026-10-10' },
+      completions: [completion('aSTR', '2026-10-10')],
+      dailyQuestLog: [
+        openDay('2026-10-10', {
+          requiredCompletions: requiredAll(2),
+          actualCompletions: { ...zeroCounts(), STR: 2 },
+        }),
+      ],
+    });
+
+    const { state: next, penaltyNotice, events } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
+    expect(events).toEqual([]);
+    expect(next.userState.lifetimeXP).toBe(100);
+  });
+
+  it('produces no notice and no event when every pool is already zero', () => {
+    const state = makeState({
+      userState: {
+        lifetimeXP: 0,
+        wallet: 0,
+        statXP: zeroCounts(),
+        rank: 'E',
+        lastRolloverDate: '2026-10-10',
+      },
+      dailyQuestLog: [openDay('2026-10-10')],
+    });
+
+    const { state: next, penaltyNotice, events } = runRollover(state, '2026-10-11', ids());
+
+    expect(penaltyNotice).toBeNull();
+    expect(events).toEqual([]);
+    expect(next.milestoneEvents).toEqual([]);
+    expect(next.userState.rank).toBe('E');
   });
 });

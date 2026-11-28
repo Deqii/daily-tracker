@@ -45,7 +45,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 1,
         maxPointsPerTask: '15',
         multiplier: '×0.5',
-        penalty: 5,
       },
       {
         rank: 'D',
@@ -53,7 +52,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 1,
         maxPointsPerTask: '25',
         multiplier: '×0.7',
-        penalty: 8,
       },
       {
         rank: 'C',
@@ -61,7 +59,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 2,
         maxPointsPerTask: '40',
         multiplier: '×0.85',
-        penalty: 13,
       },
       {
         rank: 'B',
@@ -69,7 +66,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 2,
         maxPointsPerTask: '60',
         multiplier: '×1.0',
-        penalty: 20,
       },
       {
         rank: 'A',
@@ -77,7 +73,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 3,
         maxPointsPerTask: '90',
         multiplier: '×1.15',
-        penalty: 30,
       },
       {
         rank: 'S',
@@ -85,7 +80,6 @@ describe('rankReferenceRows', () => {
         freezesPerWeek: 3,
         maxPointsPerTask: 'No cap',
         multiplier: '×1.3',
-        penalty: 45,
       },
     ]);
   });

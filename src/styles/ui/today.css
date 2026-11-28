@@ -19,17 +19,11 @@
  * Every rename is listed in `docs/prototype/DEVIATIONS.md`.
  */
 
-/* `.stat`, `.penalty` and `.rw` take their bracket colour from `--bc`. The
-   bracket rule itself is shared and already in `panel.css`; this is the only
-   place `--bc` is assigned, so it belongs with the page that uses it. */
+/* `.stat` takes its bracket colour from `--bc`. The bracket rule itself is
+   shared and already in `panel.css`; this is the only place `--bc` is assigned,
+   so it belongs with the page that uses it. */
 .stat {
   --bc: var(--c);
-}
-.penalty {
-  --bc: var(--danger);
-}
-.penalty.clear {
-  --bc: var(--ok);
 }
 
 @scope (body[data-page='today']) {
@@ -243,38 +237,6 @@
     vertical-align: -2px;
     animation: today-blink 1s steps(1) infinite;
   }
-  .penalty {
-    border: 1px solid var(--danger);
-    background: rgba(255, 84, 104, 0.07);
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    animation: today-pen 2.4s ease-in-out infinite;
-  }
-  .penalty.clear {
-    border-color: var(--ok);
-    background: rgba(74, 222, 154, 0.07);
-    animation: none;
-  }
-  .penalty strong {
-    color: var(--danger);
-    font-weight: 700;
-  }
-  .penalty.clear strong {
-    color: var(--ok);
-  }
-  .timer {
-    font: 500 20px var(--font-mono);
-    color: var(--danger);
-    text-align: right;
-    line-height: 1.1;
-  }
-  .timer small {
-    display: block;
-    font: 400 11px var(--font-body);
-    color: var(--muted);
-  }
   .qrow {
     all: unset;
     box-sizing: border-box;
@@ -340,13 +302,13 @@
   .pts {
     font: 500 13px var(--font-mono);
     color: var(--cyan);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .need {
-    font: 500 13px var(--font-mono);
+  .skip {
     color: var(--danger);
-  }
-  .qrow.done .need {
-    color: var(--ok);
+    opacity: 0.9;
+    font-size: 12px;
   }
   .qgroup {
     display: flex;
@@ -625,12 +587,6 @@
 @keyframes today-blink {
   50% {
     opacity: 0;
-  }
-}
-
-@keyframes today-pen {
-  50% {
-    box-shadow: 0 0 22px rgba(255, 84, 104, 0.35);
   }
 }
 

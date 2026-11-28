@@ -42,7 +42,6 @@ describe('settingsRankRows', () => {
         const engine = getRankConfig(row.rank);
 
         expect(row.freezesPerWeek).toBe(engine.freezesPerWeek);
-        expect(row.penalty).toBe(engine.penalty);
         expect(row.multiplier).toBe(rankMultiplier(engine.xpMultiplier));
         expect(row.maxPointsPerTask).toBe(
           engine.maxPointsPerTask === null ? 'No cap' : String(engine.maxPointsPerTask)

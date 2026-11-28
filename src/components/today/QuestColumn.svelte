@@ -1,37 +1,32 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { statColorToken, statLabel, systemMessage } from '../../lib/today-page';
-  import { questCounterLabel, questPointsLabel, tierLabel } from '../../lib/today-lines';
+  import { questPointsLabel, tierLabel } from '../../lib/today-lines';
   import { resolvedToken } from '../../lib/tokens';
   import { FX_MS, motionIsReduced } from '../../lib/tween';
-  import { millisecondsUntilNextMidnight, app } from '../../stores/app';
+  import { app } from '../../stores/app';
   import { showToast } from '../../stores/toast';
-  import { STATS, type Stat, type Tier } from '../../lib/types';
+  import { type Stat, type Tier } from '../../lib/types';
 
   /**
-   * The quest column (UI Revamp Issue 2): the typing system message, the penalty
-   * zone with its countdown to local midnight, and the quest rows.
+   * The quest column (UI Revamp Issue 2; issue #184). The message types at one
+   * character per 18 ms and every row shows what a skip costs before it applies:
+   * its lowest-points award at the current rank. A completion floats `+N XP`
+   * inside an expanding ring at the click position for 1100 ms and raises a toast
+   * naming the row.
    *
-   * Which stats are penalised, how many completions each needs and how many it
-   * has are the engine's (`DailyQuestDay`); `app.questRows` and `app.penaltyStats`
-   * expose them. The copy is `today.html`'s, as are the mechanics: the message
-   * types at one character per 18 ms (line 273), the countdown ticks every second
-   * to local midnight (line 277), a completion floats `+N XP` inside an expanding
-   * ring at the click position for 1100 ms (line 256) and raises a toast naming
-   * the row (line 261).
+   * Which tasks are rows and how many completions each has are the engine's
+   * (`app.questRows`); the counter and the message are done rows over total rows.
    *
    * A rotating row with several effort variants is a tier picker: the row expands,
    * Escape closes it and returns focus, and choosing a tier completes the task at
-   * that variant through `app.completeTask(taskId, tier)`. The prototype's demo
-   * `apply()` is not copied; the engine owns the award.
+   * that variant through `app.completeTask(taskId, tier)`.
    */
 
   const questRows = app.questRows;
-  const penaltyStats = app.penaltyStats;
 
   /** One character per tick, as the prototype's typing loop. */
   const TYPE_MS = 18;
-  const COUNTDOWN_MS = 1000;
 
   /** One quest row, flattened out of the per-stat groups in the fixed stat order. */
   interface Row {
@@ -39,8 +34,6 @@
     readonly taskId: string;
     readonly name: string;
     readonly stat: Stat;
-    readonly required: number;
-    readonly completed: number;
     readonly completionCount: number;
     readonly pointsMin: number;
     readonly pointsMax: number;
@@ -74,8 +67,6 @@
             taskId: row.task.id,
             name: row.task.familyName,
             stat: group.stat,
-            required: group.required,
-            completed: group.completed,
             completionCount: row.completionCount,
             pointsMin: row.points.min,
             pointsMax: row.points.max,
@@ -87,34 +78,13 @@
       .map((row, index) => ({ ...row, index }))
   );
 
-  let satisfied = $derived($questRows.filter((group) => group.completed >= group.required).length);
+  let doneRows = $derived(rows.filter((row) => row.completionCount > 0).length);
+  let totalRows = $derived(rows.length);
 
   /** The expanded tier picker, by row index, or `null` when every picker is closed. */
   let openTier = $state<number | null>(null);
 
-  /**
-   * A penalty zone stays up while any penalised stat is short of its second
-   * completion. `penaltyStats` is the engine's list of stats the day requires two
-   * completions of; the counts are the open day's.
-   */
-  let penalised = $derived(
-    $penaltyStats.filter((stat) => {
-      const group = $questRows.find((entry) => entry.stat === stat);
-
-      return group !== undefined && group.completed < group.required;
-    })
-  );
-
-  let cleared = $derived(penalised.length === 0);
-
-  /** The stat the banner names: the first one the engine flagged, met or not. */
-  let penaltyStatLabel = $derived(statLabel($penaltyStats[0] ?? 'SOC'));
-
-  let message = $derived(
-    rows.length === 0
-      ? 'Complete at least 1 task in every stat today.'
-      : systemMessage(satisfied, cleared)
-  );
+  let message = $derived(systemMessage(doneRows, totalRows));
 
   /* ------------------------------------------------- typing system message */
 
@@ -142,40 +112,13 @@
     return () => clearInterval(timer);
   });
 
-  /* ------------------------------------------------------- countdown to midnight */
-
-  const pad = (value: number): string => String(value).padStart(2, '0');
-
-  /**
-   * `millisecondsUntilNextMidnight` is the store's own value, the one that arms
-   * the rollover, so the target is the device's next local midnight and not a
-   * fixed hour.
-   */
-  function untilMidnight(): string {
-    const seconds = Math.max(0, Math.floor(millisecondsUntilNextMidnight(new Date()) / 1000));
-
-    return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor((seconds % 3600) / 60))}:${pad(
-      seconds % 60
-    )}`;
-  }
-
-  let countdown = $state(untilMidnight());
-
-  $effect(() => {
-    const timer = setInterval(() => {
-      countdown = untilMidnight();
-    }, COUNTDOWN_MS);
-
-    return () => clearInterval(timer);
-  });
-
   /* ----------------------------------------------------------- a completion */
 
   /**
-   * The prototype's `fx(e, k, pts)` (line 256): an expanding ring and a floating
-   * `+N XP`, both positioned from the click. A keyboard activation reports no
-   * coordinates, so the prototype falls back to the row's own box, and so does
-   * this. Both elements are removed from the DOM after 1100 ms.
+   * The prototype's `fx(e, k, pts)`: an expanding ring and a floating `+N XP`,
+   * both positioned from the click. A keyboard activation reports no coordinates,
+   * so the prototype falls back to the row's own box, and so does this. Both
+   * elements are removed from the DOM after 1100 ms.
    */
   function burst(event: MouseEvent, stat: Stat, points: number): void {
     const row = event.currentTarget;
@@ -207,13 +150,13 @@
 
   /**
    * Completing a row is `app.completeTask` and nothing else: the engine owns the
-   * points, the cap, the level and the rank (PRD §7.7). A chosen tier is passed
-   * as the variant; a single-variant row passes `null`, as the prototype does.
-   * A stat already at its required completions rejects further clicks, exactly
-   * like the engine's `ROW_LIMIT_REACHED`; that limit is per stat, not per row.
+   * points, the cap, the level and the rank. A chosen tier is passed as the
+   * variant; a single-variant row passes `null`, as the prototype does. A row
+   * already completed today rejects further clicks, exactly like the engine's
+   * `ROW_LIMIT_REACHED`; that limit is per row, once per day.
    */
-  function complete(row: Row, atLimit: boolean, event: MouseEvent, tier: Tier | null): void {
-    if (atLimit) return;
+  function complete(row: Row, done: boolean, event: MouseEvent, tier: Tier | null): void {
+    if (done) return;
 
     const result = app.completeTask(row.taskId, tier);
 
@@ -224,8 +167,8 @@
     showToast(`${row.name} completed`);
   }
 
-  function activate(row: Row, atLimit: boolean, event: MouseEvent): void {
-    if (atLimit) return;
+  function activate(row: Row, done: boolean, event: MouseEvent): void {
+    if (done) return;
 
     if (row.options.length > 1) {
       openTier = openTier === row.index ? null : row.index;
@@ -233,16 +176,11 @@
       return;
     }
 
-    complete(row, atLimit, event, null);
+    complete(row, done, event, null);
   }
 
-  async function chooseTier(
-    row: Row,
-    atLimit: boolean,
-    tier: Tier,
-    event: MouseEvent
-  ): Promise<void> {
-    complete(row, atLimit, event, tier);
+  async function chooseTier(row: Row, done: boolean, tier: Tier, event: MouseEvent): Promise<void> {
+    complete(row, done, event, tier);
     await tick();
   }
 
@@ -271,23 +209,9 @@
     <small>System message</small>
     <p><span>{typed}</span><span class="caret"></span></p>
   </div>
-  <div class="penalty" class:clear={cleared} style={rows.length === 0 ? 'display:none' : undefined}>
-    <div>
-      <strong>{cleared ? 'Penalty cleared' : 'Penalty active'}</strong>
-      <div class="sub">
-        {cleared
-          ? `${penaltyStatLabel} has 2 completions.`
-          : `${penaltyStatLabel} needs 2 completions today.`}
-      </div>
-    </div>
-    <div class="timer">
-      <span style={cleared ? 'color: var(--ok)' : undefined}>{countdown}</span>
-      <small>until rollover</small>
-    </div>
-  </div>
   <div class="row">
     <h2>Daily quest</h2>
-    <span class="sub">{rows.length === 0 ? '' : `${satisfied}/${STATS.length}`}</span>
+    <span class="sub">{totalRows === 0 ? '' : `${doneRows}/${totalRows}`}</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px">
     {#if rows.length === 0}
@@ -299,7 +223,6 @@
     {:else}
       {#each rows as row (row.taskId)}
         {@const rowDone = row.completionCount > 0}
-        {@const atLimit = row.completed >= row.required}
         {#if row.options.length > 1}
           <div class="qgroup">
             <button
@@ -311,7 +234,7 @@
               aria-checked={rowDone ? 'true' : undefined}
               aria-expanded={rowDone ? undefined : openTier === row.index}
               aria-controls={rowDone ? undefined : `tiers-${row.index}`}
-              onclick={(event) => activate(row, atLimit, event)}
+              onclick={(event) => activate(row, rowDone, event)}
             >
               <span class="box"
                 ><svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.500" /></svg></span
@@ -320,7 +243,8 @@
               <span class="pts"
                 >{rowDone
                   ? `+${row.awarded ?? row.pointsMax}`
-                  : questPointsLabel(row.pointsMin, row.pointsMax)}</span
+                  : questPointsLabel(row.pointsMin, row.pointsMax)}
+                <span class="skip">· −{row.pointsMin} if skipped</span></span
               >
               {#if !rowDone}
                 <span class="chev" aria-hidden="true"></span>
@@ -340,7 +264,7 @@
                     data-i={row.index}
                     data-t={option.tier}
                     style={`--tc: var(--tier-${tierColorKey(option.tier)})`}
-                    onclick={(event) => chooseTier(row, atLimit, option.tier, event)}
+                    onclick={(event) => chooseTier(row, rowDone, option.tier, event)}
                   >
                     <span>{tierLabel(option.tier)}</span><small>{option.description}</small><b
                       >+{option.points}</b
@@ -358,16 +282,15 @@
             data-i={row.index}
             role="checkbox"
             aria-checked={rowDone}
-            onclick={(event) => complete(row, atLimit, event, null)}
+            onclick={(event) => complete(row, rowDone, event, null)}
           >
             <span class="box"
               ><svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.500" /></svg></span
             >
             <span class="nm">{row.name}<small>{statLabel(row.stat)}</small></span>
-            {#if row.required > 1}
-              <span class="need">{questCounterLabel(row.completed, row.required)}</span>
-            {/if}
-            <span class="pts">+{row.pointsMin}</span>
+            <span class="pts"
+              >+{row.pointsMin} <span class="skip">· −{row.pointsMin} if skipped</span></span
+            >
           </button>
         {/if}
       {/each}

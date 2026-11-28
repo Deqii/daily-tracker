@@ -86,8 +86,6 @@
           <dd>{config.maxPointsPerTask === null ? 'unlimited' : config.maxPointsPerTask}</dd>
           <dt>Multiplier</dt>
           <dd>×{config.xpMultiplier.toFixed(2).replace(/0$/, '')}</dd>
-          <dt>Penalty per missed stat</dt>
-          <dd>−{config.penalty}</dd>
         </dl>
       {/if}
       <button class="obtn" id="ovc" bind:this={continueButton} onclick={dismiss}>Continue</button>

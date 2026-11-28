@@ -13,11 +13,12 @@ import { STATS } from '../lib/types';
 import { passesBalanceGate } from './balance';
 import type { AppState } from './state';
 import { completeTask } from './complete-task';
-import { applyPenalty, buildRequired, evaluateDay, nextPenaltyStats } from './evaluation';
+import { applyRowPenalty, buildRequired, evaluateDay } from './evaluation';
 import { level } from './level';
 import { pointsAwarded } from './points';
 import { purchaseReward } from './purchase';
 import { getRankConfig, rank, resolveRank } from './rank';
+import { missedDayRows, type DayRow } from './row-penalty';
 import { runRollover } from './run-rollover';
 import { closeDayStreak, displayStreak } from './streak';
 import { syncOpenDay } from './sync-open-day';
@@ -144,9 +145,9 @@ const deepFreeze = <T>(value: T): T => {
   return value;
 };
 
-describe('PRD Appendix A scenario 1: 2x requirement, cap, and clearing', () => {
+describe('PRD Appendix A scenario 1: row completion, cap, and clearing', () => {
   it('closes three days with the expected XP, flags, level, wallet, and stat totals', () => {
-    const tasks = STATS.map((stat) => task(`a${stat}`, stat));
+    const tasks = STATS.map((stat) => task(`a${stat}`, stat, true, 10));
     const start = state(
       tasks,
       openDay(DAY1, { requiredCompletions: counts({ STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 1 }) }),
@@ -159,50 +160,50 @@ describe('PRD Appendix A scenario 1: 2x requirement, cap, and clearing', () => {
 
     const day1 = completeAll(start, ['aSTR', 'aVIT', 'aINT', 'aDISC']);
 
-    expect(day1.userState.lifetimeXP).toBe(112);
-    expect(day1.dailyQuestLog[0]?.netPointsChange).toBe(12);
+    expect(day1.userState.lifetimeXP).toBe(120);
+    expect(day1.dailyQuestLog[0]?.netPointsChange).toBe(20);
 
     const afterDay1 = runRollover(day1, DAY2, ids());
-    expect(afterDay1.state.userState.lifetimeXP).toBe(107);
-    expect(afterDay1.state.userState.wallet).toBe(107);
-    expect(afterDay1.state.userState.penaltyStats).toEqual(['SOC']);
+    expect(afterDay1.state.userState.lifetimeXP).toBe(115);
+    expect(afterDay1.state.userState.wallet).toBe(115);
+    expect(afterDay1.state.userState.penaltyStats).toEqual([]);
     expect(afterDay1.state.dailyQuestLog[0]).toMatchObject({
       date: DAY1,
-      netPointsChange: 7,
-      lifetimeXPEnd: 107,
+      netPointsChange: 15,
+      lifetimeXPEnd: 115,
       levelEnd: 3,
       rankEnd: 'E',
       closed: true,
     });
     expect(afterDay1.state.dailyQuestLog[1]?.requiredCompletions).toEqual(
-      counts({ STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 2 })
+      counts({ STR: 1, VIT: 1, INT: 1, DISC: 1, SOC: 1 })
     );
 
     const day2 = completeAll(afterDay1.state, ['aSTR', 'aVIT', 'aINT', 'aDISC', 'aSOC']);
-    expect(day2.userState.lifetimeXP).toBe(122);
+    expect(day2.userState.lifetimeXP).toBe(140);
     expect(day2.dailyQuestLog[1]?.actualCompletions.SOC).toBe(1);
 
     const afterDay2 = runRollover(day2, DAY3, ids());
-    expect(afterDay2.state.userState.lifetimeXP).toBe(117);
-    expect(afterDay2.state.userState.penaltyStats).toEqual(['SOC']);
-    expect(afterDay2.state.dailyQuestLog[1]?.netPointsChange).toBe(10);
+    expect(afterDay2.state.userState.lifetimeXP).toBe(140);
+    expect(afterDay2.state.userState.penaltyStats).toEqual([]);
+    expect(afterDay2.state.dailyQuestLog[1]?.netPointsChange).toBe(25);
 
-    const day3 = completeAll(afterDay2.state, ['aSTR', 'aVIT', 'aINT', 'aDISC', 'aSOC', 'aSOC']);
+    const day3 = completeAll(afterDay2.state, ['aSTR', 'aVIT', 'aINT', 'aDISC', 'aSOC']);
     const afterDay3 = runRollover(day3, DAY4, ids());
     const final = afterDay3.state;
 
-    expect(final.userState.lifetimeXP).toBe(135);
-    expect(final.userState.wallet).toBe(135);
+    expect(final.userState.lifetimeXP).toBe(165);
+    expect(final.userState.wallet).toBe(165);
     expect(final.userState.statXP).toEqual(
-      counts({ STR: 29, VIT: 29, INT: 29, DISC: 29, SOC: 29 })
+      counts({ STR: 35, VIT: 35, INT: 35, DISC: 35, SOC: 25 })
     );
     expect(final.userState.penaltyStats).toEqual([]);
     expect(final.userState.currentStreak).toBe(3);
     expect(final.userState.freezesUsedThisWeek).toBe(0);
-    expect(final.userState.totalCompletions).toBe(15);
+    expect(final.userState.totalCompletions).toBe(14);
     expect(level(final.userState.lifetimeXP)).toBe(4);
     expect(final.userState.rank).toBe('E');
-    expect(final.dailyQuestLog[2]?.netPointsChange).toBe(18);
+    expect(final.dailyQuestLog[2]?.netPointsChange).toBe(25);
     expect(final.dailyQuestLog[2]?.levelEnd).toBe(4);
     expect(final.milestoneEvents).toContainEqual(
       expect.objectContaining({ type: 'levelUp', from: 3, to: 4 })
@@ -211,8 +212,8 @@ describe('PRD Appendix A scenario 1: 2x requirement, cap, and clearing', () => {
 });
 
 describe('PRD Appendix A scenario 2: four days away', () => {
-  it('closes four missed days with floors and carries all five flags', () => {
-    const tasks = STATS.map((stat) => task(`a${stat}`, stat));
+  it('closes four missed days with floors and clears the old flags', () => {
+    const tasks = STATS.map((stat) => task(`a${stat}`, stat, true, 10));
     const start = state(
       tasks,
       openDay(DAY1, {
@@ -233,12 +234,12 @@ describe('PRD Appendix A scenario 2: four days away', () => {
     expect(closed.map((entry) => entry.levelEnd)).toEqual([2, 1, 1, 1]);
     expect(result.state.userState.lifetimeXP).toBe(0);
     expect(result.state.userState.wallet).toBe(0);
-    expect(result.state.userState.penaltyStats).toEqual([...STATS]);
+    expect(result.state.userState.penaltyStats).toEqual([]);
     expect(result.state.userState.currentStreak).toBe(0);
     expect(result.state.userState.freezesUsedThisWeek).toBe(1);
     expect(result.state.userState.rank).toBe('E');
     expect(level(result.state.userState.lifetimeXP)).toBe(1);
-    expect(result.penaltyNotice?.days).toHaveLength(4);
+    expect(result.penaltyNotice?.days).toHaveLength(3);
     expect(result.penaltyNotice?.balancesBefore).toEqual({ xp: 60, wallet: 60 });
     expect(result.penaltyNotice?.balancesAfter).toEqual({ xp: 0, wallet: 0 });
     expect(result.penaltyNotice?.rankDowns).toEqual([]);
@@ -247,7 +248,7 @@ describe('PRD Appendix A scenario 2: four days away', () => {
 
 describe('PRD Appendix A scenario 3: rank drop', () => {
   it('drops D to E immediately and emits one rankDown event', () => {
-    const tasks = STATS.map((stat) => task(`a${stat}`, stat));
+    const tasks = STATS.map((stat) => task(`a${stat}`, stat, true, 10));
     const start = state(
       tasks,
       openDay(DAY1, {
@@ -264,13 +265,13 @@ describe('PRD Appendix A scenario 3: rank drop', () => {
     const result = runRollover(start, DAY2, ids());
     const closed = result.state.dailyQuestLog[0];
 
-    expect(result.state.userState.lifetimeXP).toBe(320);
-    expect(result.state.userState.wallet).toBe(320);
+    expect(result.state.userState.lifetimeXP).toBe(325);
+    expect(result.state.userState.wallet).toBe(325);
     expect(level(result.state.userState.lifetimeXP)).toBe(5);
     expect(result.state.userState.rank).toBe('E');
     expect(closed).toMatchObject({
-      netPointsChange: -40,
-      lifetimeXPEnd: 320,
+      netPointsChange: -35,
+      lifetimeXPEnd: 325,
       levelEnd: 5,
       rankEnd: 'E',
       freezeUsed: true,
@@ -280,9 +281,9 @@ describe('PRD Appendix A scenario 3: rank drop', () => {
     );
     expect(result.penaltyNotice?.days[0]).toMatchObject({
       rankAtStart: 'D',
-      nominalDeduction: 40,
-      xpDeducted: 40,
-      walletDeducted: 40,
+      nominalDeduction: 35,
+      xpDeducted: 35,
+      walletDeducted: 35,
       freezeUsed: true,
     });
     expect(result.penaltyNotice?.rankDowns).toEqual([{ localDate: DAY1, from: 'D', to: 'E' }]);
@@ -431,25 +432,50 @@ describe('PRD Appendix A scenario 6: task changes on the open day', () => {
 });
 
 describe('edge vectors', () => {
-  it('floors a penalty at zero and reports the actual deduction', () => {
-    expect(applyPenalty({ lifetimeXP: 3, wallet: 4 }, 'E', 1)).toEqual({
+  it('floors a row penalty at zero and reports the actual deduction', () => {
+    const missed: DayRow[] = [
+      { taskId: 'aSTR', taskName: 'Task aSTR', stat: 'STR', points: 5, isAnchor: true },
+    ];
+
+    expect(applyRowPenalty({ lifetimeXP: 3, wallet: 4, statXP: counts() }, missed)).toEqual({
       lifetimeXP: 0,
       wallet: 0,
+      statXP: counts(),
       xpDeducted: 3,
       walletDeducted: 4,
+      statXPDeducted: [],
+      nominalDeduction: 5,
     });
   });
 
-  it('keeps a missed 2x stat flagged and clears it when satisfied', () => {
-    const required = buildRequired(['STR'], ['STR']);
-    expect(required).toEqual(counts({ STR: 2 }));
-    expect(evaluateDay(required, counts({ STR: 1 }))).toEqual({ missed: ['STR'], satisfied: [] });
-    expect(nextPenaltyStats(['STR'], ['STR'], [], ['STR'])).toEqual(['STR']);
-    expect(evaluateDay(required, counts({ STR: 2 }))).toEqual({
-      missed: [],
-      satisfied: ['STR'],
-    });
-    expect(nextPenaltyStats(['STR'], [], ['STR'], ['STR'])).toEqual([]);
+  it('asks for at most one completion per stat and clears a row once it is done', () => {
+    const required = buildRequired(['STR']);
+    expect(required).toEqual(counts({ STR: 1 }));
+    expect(evaluateDay(required, counts({ STR: 1 }))).toEqual({ missed: [], satisfied: ['STR'] });
+    expect(evaluateDay(required, counts())).toEqual({ missed: ['STR'], satisfied: [] });
+
+    const rows: DayRow[] = [
+      { taskId: 'aSTR', taskName: 'Task aSTR', stat: 'STR', points: 5, isAnchor: true },
+    ];
+    expect(missedDayRows(rows, [], DAY1)).toEqual(rows);
+    expect(
+      missedDayRows(
+        rows,
+        [
+          {
+            id: 'c1',
+            taskId: 'aSTR',
+            taskName: 'Task aSTR',
+            stat: 'STR',
+            variantTier: null,
+            pointsAwarded: 5,
+            completedAt: `${DAY1}T09:00:00+07:00`,
+            localDate: DAY1,
+          },
+        ],
+        DAY1
+      )
+    ).toEqual([]);
   });
 
   it('is idempotent and returns no notice when today is already open', () => {
@@ -501,13 +527,27 @@ describe('edge vectors', () => {
       { ok: false, error: 'VARIANT_NOT_FOUND' }
     );
 
-    const full = state(
-      [task('aSTR', 'STR')],
-      openDay(DAY1, {
-        requiredCompletions: counts({ STR: 1 }),
-        actualCompletions: counts({ STR: 1 }),
-      })
-    );
+    const full = {
+      ...state(
+        [task('aSTR', 'STR')],
+        openDay(DAY1, {
+          requiredCompletions: counts({ STR: 1 }),
+          actualCompletions: counts({ STR: 1 }),
+        })
+      ),
+      completions: [
+        {
+          id: 'done1',
+          taskId: 'aSTR',
+          taskName: 'Task aSTR',
+          stat: 'STR' as const,
+          variantTier: null,
+          pointsAwarded: 5,
+          completedAt: `${DAY1}T09:00:00+07:00`,
+          localDate: DAY1,
+        },
+      ],
+    };
     expect(completeTask(full, { taskId: 'aSTR', variantTier: null }, nowFor(DAY1), ids())).toEqual({
       ok: false,
       error: 'ROW_LIMIT_REACHED',

@@ -117,17 +117,15 @@ export function freezesRemainingText(freezesLeft: number): string {
 }
 
 /**
- * The system message above the quest rows.
+ * The system message above the quest rows (issue #184).
  *
- * The three branches are the prototype's (today.html:243); which one applies is
- * the engine's: five satisfied stats is a finished quest, a cleared penalty
- * zone is every remaining penalty stat met, otherwise the daily reminder.
+ * Two branches, as `today.html`: every row done is a finished quest, otherwise
+ * the daily reminder. A day with no rows is the reminder too.
  */
-export function systemMessage(satisfied: number, penaltyCleared: boolean): string {
-  if (satisfied === STATS.length) return 'All stats completed. Daily quest done.';
-  if (penaltyCleared) return 'Penalty cleared. Finish the remaining stats.';
+export function systemMessage(doneRows: number, totalRows: number): string {
+  if (totalRows > 0 && doneRows === totalRows) return 'All quest rows completed. Daily quest done.';
 
-  return 'Complete at least 1 task in every stat today.';
+  return 'Complete every quest row today.';
 }
 
 /* ------------------------------------------------------------------- radar */

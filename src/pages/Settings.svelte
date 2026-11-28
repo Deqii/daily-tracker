@@ -395,8 +395,6 @@
           <dd>{row.maxPointsPerTask}</dd>
           <dt>Point multiplier</dt>
           <dd>{row.multiplier}</dd>
-          <dt>Penalty per missed stat</dt>
-          <dd>−{row.penalty}</dd>
         </dl>
       </article>
     {/each}
